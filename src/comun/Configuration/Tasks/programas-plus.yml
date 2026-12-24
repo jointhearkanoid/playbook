@@ -11,7 +11,9 @@ actions:
   - !registryValue: {path: 'HKCR\Directory\Background\shell\Z002XDV\shell\020Rainmeter\command', value: '', type: REG_EXPAND_SZ, data: '"%ProgramFiles%\Rainmeter\Rainmeter.exe"', option: 'install-rainmeter'}
   - !writeStatus: {status: 'Instalando Lively Wallpaper', option: 'install-lively'}
   - !download: {git: 'https://github.com/rocksdanister/lively', regex: '^lively_setup_x86_full_v[0-9]+\.exe$', destination: 'lively-setup.exe', overwrite: true, option: 'install-lively', weight: 60}
-  - !run: {exeDir: true, exe: 'lively-setup.exe', args: '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP-', runas: currentUser, option: 'install-lively', weight: 40}
+  # Con permisos elevados, su .NET y Visual C++ se instalan sin avisos de UAC. No debe abrirse aquí: el escritorio está cerrado
+  - !run: {exeDir: true, exe: 'lively-setup.exe', args: '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- /CURRENTUSER /NOAUTOLAUNCH', runas: currentUserElevated, option: 'install-lively', weight: 40}
+  - !taskKill: {name: 'Lively*', option: 'install-lively', errorAction: Ignore}
   - !registryValue: {path: 'HKCR\Directory\Background\shell\Z002XDV\shell\030Lively', value: 'MUIVerb', type: REG_SZ, data: 'Lively Wallpaper', option: 'install-lively'}
   - !registryValue: {path: 'HKCR\Directory\Background\shell\Z002XDV\shell\030Lively', value: 'Icon', type: REG_EXPAND_SZ, data: '%LocalAppData%\Programs\Lively Wallpaper\Lively.exe', option: 'install-lively'}
   - !registryValue: {path: 'HKCR\Directory\Background\shell\Z002XDV\shell\030Lively\command', value: '', type: REG_EXPAND_SZ, data: '"%LocalAppData%\Programs\Lively Wallpaper\Lively.exe"', option: 'install-lively'}
