@@ -8,6 +8,9 @@ actions:
   - !writeStatus: {status: 'Aplicando el sonido de inicio', option: 'startup-sound'}
   - !powerShell: {command: '& .\Scripts\SonidoInicio.ps1', exeDir: true, option: 'startup-sound', runas: trustedInstaller, weight: 15, errorAction: Notify}
   - !task: {path: 'Tasks\visualizador-fotos.yml'}
-  - !cmd: {command: 'if not exist "%SystemDrive%\Users\Default\AppData\Local\Microsoft\Windows\Shell" mkdir "%SystemDrive%\Users\Default\AppData\Local\Microsoft\Windows\Shell"'}
-  - !cmd: {command: 'copy /y "Inicio\LayoutModification.xml" "%SystemDrive%\Users\Default\AppData\Local\Microsoft\Windows\Shell\LayoutModification.xml"', exeDir: true, builds: ['<22000']}
-  - !cmd: {command: 'copy /y "Inicio\LayoutModification.json" "%SystemDrive%\Users\Default\AppData\Local\Microsoft\Windows\Shell\LayoutModification.json"', exeDir: true, builds: ['>=22000']}
+  - !writeStatus: {status: 'Ordenando el menú Inicio'}
+  # El menú Inicio no debe estar abierto: al cerrarse volvería a guardar los mosaicos antiguos
+  - !taskKill: {name: 'StartMenuExperienceHost', errorAction: Ignore}
+  - !taskKill: {name: 'ShellExperienceHost', errorAction: Ignore}
+  - !powerShell: {command: '& .\Scripts\MenuInicio.ps1 -Restablecer', exeDir: true, option: 'reset-start', weight: 15, errorAction: Log}
+  - !powerShell: {command: '& .\Scripts\MenuInicio.ps1', exeDir: true, option: '!reset-start', weight: 15, errorAction: Log}

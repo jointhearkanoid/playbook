@@ -26,6 +26,8 @@ Primera versión con todas las ediciones construidas desde un solo código.
 - La desinstalación de Edge, que desde 24H2 Windows bloqueaba.
 - El archivo `hosts` del usuario se reemplazaba. Ahora se añade un bloque y se respetan sus entradas.
 - El sonido de inicio de ArkanoidOS nunca se aplicaba: el script saltaba a una etiqueta `:gotAdmin` inexistente y terminaba. Ahora se pone dentro de `imageres.dll.mun` (o `imageres.dll` en 1809) de cada equipo, sin copiar el de otra versión, y se repone solo tras las actualizaciones. Ver `docs/SONIDO.md`.
+- El menú Inicio y la barra de tareas conservaban los anclajes de las apps quitadas. El menú Inicio solo se preparaba para las cuentas nuevas; ahora también se vacía el de las que ya existen, si se deja marcada la opción.
+- Lively Wallpaper pedía permisos y se abría a mitad de la instalación.
 - Scripts que dependían de `wmic`, que ya no existe en las versiones recientes de Windows.
 
 ### Cambiado

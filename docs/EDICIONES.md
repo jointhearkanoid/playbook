@@ -18,6 +18,7 @@
 | Hyper-V, WSL y Sandbox | Sí | No | Sí | No |
 | Servicios de red heredados y de diagnóstico | Sí | No | Sí | No |
 | Agregar cuentas de Microsoft nuevas | Sí | No | Sí | No |
+| Vaciar el menú Inicio | Opción (sí) | Opción (sí) | Opción (sí) | Opción (sí) |
 | Limpieza profunda, hasta 23H2 (experimental) | Opción (no) | Opción (no) | Opción (no) | Opción (no) |
 | **Windows Update** | Desactivado o avisar | Avisar o automático | Desactivado o avisar | Avisar o automático |
 | **Añade** | | | | |
