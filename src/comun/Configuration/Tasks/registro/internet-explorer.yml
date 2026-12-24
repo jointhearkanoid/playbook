@@ -1,0 +1,63 @@
+---
+title: Internet Explorer
+description: 'Evita que Internet Explorer se actualice, recopile datos o pida configuracion inicial'
+privilege: TrustedInstaller
+actions:
+  - !registryValue: {path: 'HKLM\SOFTWARE\Policies\Microsoft\Internet Explorer\InfoDelivery\Restrictions', value: 'NoUpdateCheck', type: REG_DWORD, data: '1'}
+  - !registryValue: {path: 'HKLM\Software\Policies\Microsoft\Internet Explorer\Main', value: 'EnableAutoUpgrade', type: REG_DWORD, data: '0'}
+  - !registryValue: {path: 'HKCU\Software\Microsoft\Internet Explorer\Main', value: 'Start Page', type: REG_SZ, data: 'https://arkanoidos.com/'}
+  - !registryValue: {path: 'HKCU\Software\Policies\Microsoft\Internet Explorer\Main', value: 'Check_Associations', type: REG_SZ, data: 'no'}
+  - !registryValue: {path: 'HKLM\SOFTWARE\Microsoft\Internet Explorer\MAIN\FeatureControl\FEATURE_EUPP_GLOBAL_FORCE_DISABLE', value: 'iexplore.exe', type: REG_DWORD, data: '1'}
+  - !registryValue: {path: 'HKCU\SOFTWARE\Microsoft\Internet Explorer\SearchScopes', value: 'DefaultScope', type: REG_SZ, data: '{0633EE93-D776-472f-A0FF-E1416B8B2E3A}'}
+  - !registryKey: {path: 'HKCU\SOFTWARE\Microsoft\Internet Explorer\SearchScopes\{0633EE93-D776-472f-A0FF-E1416B8B2E3A}', operation: delete}
+  - !registryValue: {path: 'HKCU\SOFTWARE\Microsoft\Internet Explorer\SearchScopes\{0633EE93-D776-472f-A0FF-E1416B8B2E3A}', value: 'DisplayName', type: REG_SZ, data: 'DuckDuckGo'}
+  - !registryValue: {path: 'HKCU\SOFTWARE\Microsoft\Internet Explorer\SearchScopes\{0633EE93-D776-472f-A0FF-E1416B8B2E3A}', value: 'URL', type: REG_SZ, data: 'https://duckduckgo.com/?kae=t&q={searchTerms}'}
+  - !registryValue: {path: 'HKCU\SOFTWARE\Microsoft\Internet Explorer\SearchScopes\{0633EE93-D776-472f-A0FF-E1416B8B2E3A}', value: 'ShowSearchSuggestions', type: REG_DWORD, data: '1'}
+  - !registryValue: {path: 'HKCU\SOFTWARE\Microsoft\Internet Explorer\SearchScopes\{0633EE93-D776-472f-A0FF-E1416B8B2E3A}', value: 'FaviconURL', type: REG_SZ, data: 'https://duckduckgo.com/?kf=1'}
+  - !registryValue: {path: 'HKCU\SOFTWARE\Microsoft\Internet Explorer\SearchScopes\{0633EE93-D776-472f-A0FF-E1416B8B2E3A}', value: 'SuggestionsURL', type: REG_SZ, data: 'http://clients5.google.com/complete/search?q={searchTerms}&client=ie8&mw={ie:maxWidth}&sh={ie:sectionHeight}&rh={ie:rowHeight}&inputencoding={inputEncoding}&outputencoding={outputEncoding}'}
+  - !registryValue: {path: 'HKCU\Software\Policies\Microsoft\Internet Explorer\Main', value: 'DisableFirstRunCustomize', type: REG_DWORD, data: '1'}
+  - !registryValue: {path: 'HKLM\Software\Policies\Microsoft\Internet Explorer\Main', value: 'DisableFirstRunCustomize', type: REG_DWORD, data: '1'}
+  - !registryValue: {path: 'HKLM\Software\Policies\Microsoft\Internet Explorer\TabbedBrowsing', value: 'NewTabPageShow', type: REG_DWORD, data: '1'}
+  - !registryValue: {path: 'HKCU\Software\Policies\Microsoft\Internet Explorer\TabbedBrowsing', value: 'NewTabPageShow', type: REG_DWORD, data: '1'}
+  - !registryValue: {path: 'HKCU\Software\Microsoft\Internet Explorer\MINIE', value: 'ShowTabsBelowAddressBar', type: REG_DWORD, data: '0'}
+  - !registryValue: {path: 'HKCU\Software\Policies\Microsoft\Internet Explorer', value: 'NoSearchBox', type: REG_DWORD, data: '1'}
+  - !registryValue: {path: 'HKLM\Software\Policies\Microsoft\Internet Explorer', value: 'NoSearchBox', type: REG_DWORD, data: '1'}
+  - !registryValue: {path: 'HKCU\Software\Policies\Microsoft\Internet Explorer\Restrictions', value: 'NoHelpItemSendFeedback', type: REG_DWORD, data: '1'}
+  - !registryValue: {path: 'HKCU\Software\Microsoft\Internet Explorer\Main', value: 'Show_FullURL', type: REG_SZ, data: 'yes'}
+  - !registryValue: {path: 'HKCU\Software\Microsoft\Internet Explorer\Main', value: 'Play_Background_Sounds', type: REG_SZ, data: 'no'}
+  - !registryValue: {path: 'HKLM\SOFTWARE\Policies\Microsoft\Internet Explorer\Suggested Sites', value: 'Enabled', type: REG_DWORD, data: '0'}
+  - !registryValue: {path: 'HKCU\Software\Policies\Microsoft\Internet Explorer\Main', value: 'HideNewEdgeButton', type: REG_DWORD, data: '1'}
+  - !registryValue: {path: 'HKLM\Software\Policies\Microsoft\Internet Explorer\Main', value: 'HideNewEdgeButton', type: REG_DWORD, data: '1'}
+  - !registryValue: {path: 'HKCU\Software\Microsoft\Internet Explorer\Main', value: 'TabShutdownDelay', type: REG_DWORD, data: '0'}
+  - !registryValue: {path: 'HKCU\Software\Policies\Microsoft\Internet Explorer\SQM', value: 'DisableCustomerImprovementProgram', type: REG_DWORD, data: '1'}
+  - !registryValue: {path: 'HKLM\Software\Policies\Microsoft\Internet Explorer\SQM', value: 'DisableCustomerImprovementProgram', type: REG_DWORD, data: '1'}
+  - !registryValue: {path: 'HKCU\Software\Policies\Microsoft\Internet Explorer', value: 'DisableFlashInIE', type: REG_DWORD, data: '1'}
+  - !registryValue: {path: 'HKLM\Software\Policies\Microsoft\Internet Explorer', value: 'DisableFlashInIE', type: REG_DWORD, data: '1'}
+  - !registryValue: {path: 'HKCU\Software\Policies\Microsoft\Internet Explorer\Download', value: 'RunInvalidSignatures', type: REG_DWORD, data: '0'}
+  - !registryValue: {path: 'HKCU\Software\Policies\Microsoft\Internet Explorer\Main', value: 'DoNotTrack', type: REG_DWORD, data: '1'}
+  - !registryValue: {path: 'HKLM\Software\Policies\Microsoft\Internet Explorer\Main', value: 'DoNotTrack', type: REG_DWORD, data: '1'}
+  - !registryValue: {path: 'HKCU\Software\Policies\Microsoft\Internet Explorer\Feed Discovery', value: 'Enabled', type: REG_DWORD, data: '0'}
+  - !registryValue: {path: 'HKLM\Software\Policies\Microsoft\Internet Explorer\Feed Discovery', value: 'Enabled', type: REG_DWORD, data: '0'}
+  - !registryValue: {path: 'HKLM\Software\Policies\Microsoft\Internet Explorer\PhishingFilter', value: 'EnabledV9', type: REG_DWORD, data: '0'}
+  - !registryValue: {path: 'HKCU\Software\Policies\Microsoft\Internet Explorer\Restrictions', value: 'NoCrashDetection', type: REG_DWORD, data: '1'}
+  - !registryValue: {path: 'HKLM\Software\Policies\Microsoft\Internet Explorer\Restrictions', value: 'NoCrashDetection', type: REG_DWORD, data: '1'}
+  - !registryValue: {path: 'HKCU\Software\Policies\Microsoft\Internet Explorer\Recovery', value: 'AutoRecover', type: REG_DWORD, data: '0'}
+  - !registryValue: {path: 'HKLM\Software\Policies\Microsoft\Internet Explorer\Recovery', value: 'AutoRecover', type: REG_DWORD, data: '0'}
+  - !registryValue: {path: 'HKCU\Software\Microsoft\Internet Explorer\Recovery', value: 'NoReopenLastSession', type: REG_DWORD, data: '1'}
+  - !registryValue: {path: 'HKLM\Software\Microsoft\Internet Explorer\Recovery', value: 'NoReopenLastSession', type: REG_DWORD, data: '1'}
+  - !registryValue: {path: 'HKCU\Software\Microsoft\Windows\CurrentVersion\Internet Settings', value: 'DisablePasswordCaching', type: REG_DWORD, data: '1'}
+  - !registryValue: {path: 'HKLM\SOFTWARE\Policies\Microsoft\Internet Explorer', value: 'AllowServicePoweredQSA', type: REG_DWORD, data: '0'}
+  - !registryValue: {path: 'HKLM\SOFTWARE\Policies\Microsoft\Explorer\AutoComplete', value: 'AutoSuggest', type: REG_SZ, data: 'no'}
+  - !registryValue: {path: 'HKLM\SOFTWARE\Policies\Microsoft\Internet Explorer\Geolocation', value: 'PolicyDisableGeolocation', type: REG_DWORD, data: '1'}
+  - !registryValue: {path: 'HKLM\Software\Policies\Microsoft\Internet Explorer\BrowserEmulation', value: 'MSCompatibilityMode', type: REG_DWORD, data: '0'}
+  - !registryValue: {path: 'HKLM\SOFTWARE\Policies\Microsoft\Internet Explorer\FlipAhead', value: 'Enabled', type: REG_DWORD, data: '0'}
+  - !registryValue: {path: 'HKLM\SOFTWARE\Policies\Microsoft\Internet Explorer\Feeds', value: 'BackgroundSyncStatus', type: REG_DWORD, data: '0'}
+  - !registryValue: {path: 'HKCU\Software\Policies\Microsoft\Internet Explorer\DomainSuggestion', value: 'Enabled', type: REG_DWORD, data: '0'}
+  - !registryValue: {path: 'HKLM\Software\Policies\Microsoft\Internet Explorer\DomainSuggestion', value: 'Enabled', type: REG_DWORD, data: '0'}
+  - !registryValue: {path: 'HKCU\Software\Policies\Microsoft\Internet Explorer\Main', value: 'Use FormSuggest', type: REG_SZ, data: 'no'}
+  - !registryValue: {path: 'HKCU\Software\Policies\Microsoft\Internet Explorer\Main', value: 'FormSuggest Passwords', type: REG_SZ, data: 'no'}
+  - !registryValue: {path: 'HKCU\Software\Policies\Microsoft\Internet Explorer\Main', value: 'FormSuggest PW Ask', type: REG_SZ, data: 'no'}
+  - !registryValue: {path: 'HKCU\Software\Policies\Microsoft\Internet Explorer\Privacy', value: 'EnableInPrivateBrowsing', type: REG_DWORD, data: '1'}
+  - !registryValue: {path: 'HKLM\Software\Policies\Microsoft\Internet Explorer\Privacy', value: 'EnableInPrivateBrowsing', type: REG_DWORD, data: '1'}
+  - !registryValue: {path: 'HKCU\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Cache', value: 'Persistent', type: REG_DWORD, data: '0'}
+  - !registryValue: {path: 'HKLM\Software\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Cache', value: 'Persistent', type: REG_DWORD, data: '0'}

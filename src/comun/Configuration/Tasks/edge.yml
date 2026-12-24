@@ -1,0 +1,10 @@
+---
+title: Microsoft Edge
+description: Desinstala Edge y conserva WebView2, que otras apps necesitan
+privilege: TrustedInstaller
+option: 'remove-edge'
+actions:
+  - !writeStatus: {status: 'Quitando Microsoft Edge'}
+  - !taskKill: {name: 'MicrosoftEdgeUpdate', errorAction: Ignore}
+  - !taskKill: {name: 'msedge', errorAction: Ignore}
+  - !powerShell: {command: '& .\Scripts\Edge.ps1', exeDir: true, weight: 40, errorAction: Notify}

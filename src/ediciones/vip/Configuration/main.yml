@@ -1,0 +1,38 @@
+---
+title: ArkanoidOS VIP
+description: Plus con la personalización de un Mecenas
+privilege: TrustedInstaller
+actions:
+  - !task: {path: 'Tasks\inicio.yml'}
+  - !task: {path: 'Tasks\identidad.yml'}
+
+  # Quitar
+  - !task: {path: 'Tasks\apps.yml'}
+  - !task: {path: 'Tasks\apps-xbox.yml', option: 'remove-xbox'}
+  - !task: {path: 'Tasks\onedrive.yml'}
+  - !task: {path: 'Tasks\edge.yml'}
+  - !task: {path: 'Tasks\idiomas.yml'}
+  - !task: {path: 'Tasks\caracteristicas.yml'}
+  - !task: {path: 'Tasks\limpieza-profunda.yml', option: 'deep-clean'}
+
+  # Añadir
+  - !task: {path: 'Tasks\menu-extendido.yml'}
+  - !task: {path: 'Tasks\programas.yml'}
+  - !task: {path: 'Tasks\programas-plus.yml'}
+
+  # Configurar
+  - !task: {path: 'Tasks\servicios.yml'}
+  - !task: {path: 'Tasks\tareas.yml'}
+  - !task: {path: 'Tasks\registro.yml'}
+  - !task: {path: 'Tasks\registro\game-dvr.yml', option: 'remove-xbox'}
+  - !task: {path: 'Tasks\personalizacion.yml'}
+  - !task: {path: 'Tasks\sistema.yml'}
+
+  # Lo propio de cada Mecenas
+  - !task: {path: 'Tasks\vip.yml'}
+  - !task: {path: 'Tasks\vip-ajustes.yml'}
+  - !task: {path: 'Tasks\vip-tareas.yml'}
+
+  # Windows Update va casi al final: los pasos anteriores pueden necesitarlo
+  - !task: {path: 'Tasks\actualizaciones.yml'}
+  - !task: {path: 'Tasks\limpieza.yml'}

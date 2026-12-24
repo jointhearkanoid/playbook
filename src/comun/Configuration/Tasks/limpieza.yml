@@ -1,0 +1,10 @@
+---
+title: Limpieza
+description: Archivos temporales, registros y cachés
+privilege: TrustedInstaller
+actions:
+  - !writeStatus: {status: 'Terminando y limpiando'}
+  - !powerShell: {command: '& .\Scripts\Limpieza.ps1', exeDir: true, weight: 100, errorAction: Log}
+  - !appx: {operation: clearCache, name: '*Client.CBS*', errorAction: Ignore}
+  - !appx: {operation: clearCache, name: '*StartMenuExperienceHost*', errorAction: Ignore}
+  - !appx: {operation: clearCache, name: '*Windows.Search*', errorAction: Ignore}

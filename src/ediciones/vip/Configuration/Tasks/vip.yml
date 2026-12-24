@@ -1,0 +1,7 @@
+---
+title: VIP
+description: Fondos, programas y archivos del Mecenas
+privilege: TrustedInstaller
+actions:
+  - !writeStatus: {status: 'Aplicando tu personalización VIP'}
+  - !powerShell: {command: '& .\Scripts\PersonalizacionVIP.ps1', exeDir: true, weight: 40, errorAction: Notify}

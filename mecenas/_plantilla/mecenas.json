@@ -1,0 +1,6 @@
+{
+    "nombre": "Nombre del Mecenas",
+    "marcar": ["install-powertoys"],
+    "desmarcar": [],
+    "actualizaciones": "updates-notify"
+}

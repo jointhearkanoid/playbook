@@ -1,0 +1,12 @@
+---
+title: OneDrive
+description: Desinstala OneDrive. No borra la carpeta OneDrive del usuario
+privilege: TrustedInstaller
+option: 'remove-onedrive'
+actions:
+  - !writeStatus: {status: 'Quitando OneDrive'}
+  - !taskKill: {name: 'OneDriveStandaloneUpdater', errorAction: Ignore}
+  - !taskKill: {name: 'OneDriveSetup', errorAction: Ignore}
+  - !taskKill: {name: 'OneDrive', errorAction: Ignore}
+  - !run: {exeDir: true, exe: 'OneDrive.cmd', weight: 40, errorAction: Log}
+  - !task: {path: 'Tasks\onedrive-registro.yml'}

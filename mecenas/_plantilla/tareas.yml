@@ -1,0 +1,9 @@
+---
+title: Tareas del Mecenas
+description: Lo que no se puede hacer con fondos, programas, archivos o .reg
+privilege: TrustedInstaller
+actions:
+  - !writeStatus: {status: 'Terminando tu personalización VIP'}
+  # Ejemplos (quita el # para activarlos):
+  # - !software: {name: 'vlc'}
+  # - !service: {name: 'Spooler', operation: change, startup: 4}

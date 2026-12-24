@@ -1,0 +1,6 @@
+dist/
+
+# Los datos de cada Mecenas son privados: solo se publica la plantilla
+mecenas/*
+!mecenas/_plantilla/
+!mecenas/LEEME.md

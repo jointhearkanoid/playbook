@@ -1,7 +1,7 @@
-# ArkanoidOS Official Playbook (ArkanoidOS Lite)
+# ArkanoidOS Official Playbooks
 [![Releases](https://img.shields.io/github/v/release/jointhearkanoid/playbook.svg)](https://github.com/jointhearkanoid/playbook/releases)
 [![License](https://img.shields.io/static/v1?label=LICENSE&message=CC%20BY-NC-SA&logo=creativecommons)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
-[![Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)]((https://ko-fi.com/arkanoidoscommunity))
+[![Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/arkanoidoscommunity)
 
 ArkanoidOS is a customized version of Windows, which aims to a very simple objective: being a fast and lightweight but, at the same time, highly customizable, attractive, version-wide, portable, feature-rich and user-oriented operating system. It aspires to provide an user-oriented and modular-like experience for all kinds of PCs, from extreme low-end PCs to the most highest end PCs. Now compatible with [AME Wizard](https://ameliorated.io).
 
@@ -15,22 +15,17 @@ ArkanoidOS's Playbooks are forks of [Revision Project's ReviOS Official & Verifi
 - Removes bloatware, unnecessary system components, configures a very useful Extended Context Menu, personalizes your system automatically
 - Optimizes your system for performance and improved privacy
 
-For more detailed information, see our documentation [here](https://docs-arkanoidos.gitbook.io/arkanoidos-knowledge-base/nuestro-playbook/acerca-del-playbook).
+For more detailed information, see our documentation [here](https://docs.arkanoidos.com/).
 
-## System Requirements
+## Editions
 
-- Windows 10 1809 `17763`
-- Windows 10 1903 `18362`
-- Windows 10 1909 `18363`
-- Windows 10 2004 `19041`
-- Windows 11 21H2 `22000`
-- Windows 11 22H2 `22631`
+| | Lite | + (Plus) | Pro | VIP |
+|---|---|---|---|---|
+| Made for | Low-end PCs | Mid to high-end PCs | Windows 10 Enterprise LTSC | Patrons, one custom build each |
+| Windows 10 builds | `17763` `18362` `18363` `19041` to `19045` | `19043` `19044` `19045` | `17763` `19044` | Same as Plus |
+| Windows 11 builds | `22000` `22621` `22631` `26100` `26200` `26300` (21H2 to 26H2) | `22000` `22621` `22631` `26100` `26200` `26300` (21H2 to 26H2) | - | Same as Plus |
 
-Any other build, by now, **is not** supported by HELIOS Tech Labs.
-
-## About another major Windows versions which ArkanoidOS support in precompiled ISO method current support in AME Wizard playbooks
-
-We'll try to see if we can make the respective Playbooks for Windows 8.1 and Windows 7 versions, which ArkanoidOS currently supports in precompiled/premodified ISO work methods. If by any circumstance, we can't make those, the support for those versions still continue in precompiled/premodified ISO work method, however will not be supported by Playbooks method.
+Any other build, by now, **is not** supported by HELIOS Tech Labs. See [docs/EDICIONES.md](docs/EDICIONES.md) for everything each edition keeps, removes and adds.
 
 ## Getting Started
 
@@ -41,15 +36,31 @@ To use ArkanoidOS's Playbook on your computer, follow these steps:
 3. Drag and drop the downloaded playbook into the drag box
 4. Follow the on-screen instructions
 
+## Building
+
+You need Windows and [7-Zip](https://www.7-zip.org/).
+
+```powershell
+.\construir.ps1                  # Lite, Plus and Pro, into dist\
+.\construir.ps1 -Edicion lite    # just one
+.\construir.ps1 -Mecenas juan    # a Patron's VIP build, see mecenas/LEEME.md
+```
+
+`src/comun` holds everything the editions share. `src/ediciones/<edition>` holds its `playbook.conf` (options, supported builds) and its `main.yml` (which tasks run, in what order). The script checks every edition before packing it and stops on the first one with errors.
+
+## Testing
+
+Try every build in a virtual machine first. [docs/PRUEBAS.md](docs/PRUEBAS.md) has the steps, and `pruebas/Comprobar.ps1` checks the result.
+
 ## Documentation
 
 See our documentation for more information:
 
-- [Playbook](https://docs-arkanoidos.gitbook.io/arkanoidos-knowledge-base/nuestro-playbook/acerca-del-playbook)
-- [Installing Windows](https://docs-arkanoidos.gitbook.io/arkanoidos-knowledge-base/nuestro-playbook/instalando-windows-de-manera-oficial-para-el-playbook)
-- [Updating and applying patches to ArkanoidOS through Playbooks](https://docs-arkanoidos.gitbook.io/arkanoidos-knowledge-base/nuestro-playbook/actualizando-y-aplicando-parches-mediante-el-playbook)
-- [Frequently Asked Questions](https://docs-arkanoidos.gitbook.io/arkanoidos-knowledge-base/faqs/preguntas-frecuentes)
+- [Playbook](https://docs.arkanoidos.com/)
+- [Installing Windows](https://docs.arkanoidos.com/)
+- [Updating and applying patches to ArkanoidOS through Playbooks](https://docs.arkanoidos.com/)
+- [Frequently Asked Questions](https://docs.arkanoidos.com/)
 
 ## License
 
-ArkanoidOS Lite Playbook is licensed under [Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+The ArkanoidOS Playbooks are licensed under [Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/).

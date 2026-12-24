@@ -1,0 +1,113 @@
+---
+title: Apps preinstaladas
+description: 'Quita las apps preinstaladas que comparten todas las ediciones'
+privilege: TrustedInstaller
+actions:
+  - !writeStatus: {status: 'Quitando apps preinstaladas'}
+  - !appx: {name: '*Microsoft.ZuneVideo*', type: family, errorAction: Log}
+  - !appx: {name: '*OneNote*', type: family, errorAction: Log}
+  - !appx: {name: '*SkypeApp*', type: family, errorAction: Log}
+  - !appx: {name: '*3DBuilder*', type: family, errorAction: Log}
+  - !appx: {name: '*GetStarted*', type: family, errorAction: Log}
+  - !appx: {name: '*Microsoft.People*', type: family, errorAction: Log}
+  - !appx: {name: '*MicrosoftOfficeHub*', type: family, errorAction: Log}
+  - !appx: {name: '*MicrosoftSolitaireCollection*', type: family, errorAction: Log}
+  - !appx: {name: '*Microsoft.WindowsCamera*', type: family, errorAction: Log}
+  - !appx: {name: '*Microsoft.WindowsAlarms*', type: family, errorAction: Log}
+  - !appx: {name: '*WindowsMaps*', type: family, errorAction: Log}
+  - !appx: {name: '*WindowsPhone*', type: family, errorAction: Log}
+  - !appx: {name: '*WindowsSoundRecorder*', type: family, errorAction: Log}
+  - !appx: {name: '*windowscommunicationsapps*', type: family, errorAction: Log}
+  - !appx: {name: '*CandyCrushSaga*', type: family, errorAction: Log}
+  - !appx: {name: '*Messaging*', type: family, errorAction: Log}
+  - !appx: {name: '*ConnectivityStore*', type: family, errorAction: Log}
+  - !appx: {name: '*CommsPhone*', type: family, errorAction: Log}
+  - !appx: {name: '*Office.Sway*', type: family, errorAction: Log}
+  - !appx: {name: '*3DViewer*', type: family, errorAction: Log}
+  - !appx: {name: '*AppConnector*', type: family, errorAction: Log}
+  - !appx: {name: '*Microsoft.BingFinance*', type: family, errorAction: Log}
+  - !appx: {name: '*Microsoft.BingNews*', type: family, errorAction: Log}
+  - !appx: {name: '*Microsoft.BingSports*', type: family, errorAction: Log}
+  - !appx: {name: '*Microsoft.BingTranslator*', type: family, errorAction: Log}
+  - !appx: {name: '*Microsoft.BingWeather*', type: family, errorAction: Log}
+  - !appx: {name: '*Microsoft.BingFoodAndDrink*', type: family, errorAction: Log}
+  - !appx: {name: '*Microsoft.BingHealthAndFitness*', type: family, errorAction: Log}
+  - !appx: {name: '*Microsoft.BingTravel*', type: family, errorAction: Log}
+  - !appx: {name: '*MinecraftUWP*', type: family, errorAction: Log}
+  - !appx: {name: '*GetHelp*', type: family, errorAction: Log}
+  - !appx: {name: '*NetworkSpeedTest*', type: family, errorAction: Log}
+  - !appx: {name: '*News*', type: family, errorAction: Log}
+  - !appx: {name: '*Office.Lens*', type: family, errorAction: Log}
+  - !appx: {name: '*Office.OneNote*', type: family, errorAction: Log}
+  - !appx: {name: '*OneConnect*', type: family, errorAction: Log}
+  - !appx: {name: '*Print3D*', type: family, errorAction: Log}
+  - !appx: {name: '*Wallet*', type: family, errorAction: Log}
+  - !appx: {name: '*Whiteboard*', type: family, errorAction: Log}
+  - !appx: {name: '*WindowsFeedbackHub*', type: family, errorAction: Log}
+  - !appx: {name: '*MixedReality.Portal*', type: family, errorAction: Log}
+  - !appx: {name: '*YourPhone*', type: family, errorAction: Log}
+  - !appx: {name: '*EclipseManager*', type: family, errorAction: Log}
+  - !appx: {name: '*ActiproSoftwareLLC*', type: family, errorAction: Log}
+  - !appx: {name: '*AdobeSystemsIncorporated.AdobePhotoshopExpress*', type: family, errorAction: Log}
+  - !appx: {name: '*Duolingo-LearnLanguagesforFree*', type: family, errorAction: Log}
+  - !appx: {name: '*PandoraMediaInc*', type: family, errorAction: Log}
+  - !appx: {name: '*BubbleWitch3Saga*', type: family, errorAction: Log}
+  - !appx: {name: '*Wunderlist*', type: family, errorAction: Log}
+  - !appx: {name: '*Flipboard*', type: family, errorAction: Log}
+  - !appx: {name: '*Twitter*', type: family, errorAction: Log}
+  - !appx: {name: '*Facebook*', type: family, errorAction: Log}
+  - !appx: {name: '*Royal Revolt*', type: family, errorAction: Log}
+  - !appx: {name: '*Sway*', type: family, errorAction: Log}
+  - !appx: {name: '*Speed Test*', type: family, errorAction: Log}
+  - !appx: {name: '*Dolby*', type: family, errorAction: Log}
+  - !appx: {name: '*Viber*', type: family, errorAction: Log}
+  - !appx: {name: '*ACGMediaPlayer*', type: family, errorAction: Log}
+  - !appx: {name: '*Netflix*', type: family, errorAction: Log}
+  - !appx: {name: '*OneCalendar*', type: family, errorAction: Log}
+  - !appx: {name: '*LinkedInforWindows*', type: family, errorAction: Log}
+  - !appx: {name: '*HiddenCityMysteryofShadows*', type: family, errorAction: Log}
+  - !appx: {name: '*Hulu*', type: family, errorAction: Log}
+  - !appx: {name: '*HiddenCity*', type: family, errorAction: Log}
+  - !appx: {name: '*AdobePhotoshopExpress*', type: family, errorAction: Log}
+  - !appx: {name: '*HotspotShieldFreeVPN*', type: family, errorAction: Log}
+  - !appx: {name: '*SpotifyAB.SpotifyMusic*', type: family, errorAction: Log}
+  - !appx: {name: '*Disney.37853FC22B2CE*', type: family, errorAction: Log}
+  - !appx: {name: '*MicrosoftTeams*', type: family, errorAction: Log}
+  - !appx: {name: '*MicrosoftWindows.Client.WebExperience*', type: family, errorAction: Log}
+  - !appx: {name: '*MicrosoftCorporationII.QuickAssist*', type: family, errorAction: Log}
+  - !appx: {name: '*Microsoft.Todos*', type: family, errorAction: Log}
+  - !appx: {name: '*Microsoft.PowerAutomateDesktop*', type: family, errorAction: Log}
+  - !appx: {name: '*Microsoft.549981C3F5F10*', type: family, errorAction: Log}
+  - !appx: {name: '*Clipchamp.Clipchamp*', type: family, errorAction: Log}
+  # Windows 11 24H2 en adelante
+  - !appx: {name: '*MSTeams*', type: family, errorAction: Log}
+  - !appx: {name: '*Microsoft.OutlookForWindows*', type: family, errorAction: Log}
+  - !appx: {name: '*Microsoft.Copilot*', type: family, errorAction: Log}
+  - !appx: {name: '*Microsoft.Windows.DevHome*', type: family, errorAction: Log}
+  - !appx: {name: '*MicrosoftWindows.CrossDevice*', type: family, errorAction: Log}
+  - !appx: {name: '*MicrosoftCorporationII.MicrosoftFamily*', type: family, errorAction: Log}
+  - !appx: {name: '*Microsoft.StartExperiencesApp*', type: family, errorAction: Log}
+  - !appx: {name: '*Microsoft.WidgetsPlatformRuntime*', type: family, errorAction: Log}
+  - !appx: {name: '*Microsoft.Office.ActionsServer*', type: family, errorAction: Log}
+  # Recuperadas de los presets originales de ArkanoidOS (MSPaint es Paint 3D)
+  - !appx: {name: '*Microsoft.MSPaint*', type: family, errorAction: Log}
+  - !appx: {name: '*Microsoft.MicrosoftStickyNotes*', type: family, errorAction: Log}
+  - !appx: {name: '*Microsoft.RemoteDesktop*', type: family, errorAction: Log}
+  - !appx: {name: '*Microsoft.MicrosoftJournal*', type: family, errorAction: Log}
+  - !appx: {name: '*MicrosoftPowerBIForWindows*', type: family, errorAction: Log}
+  - !appx: {name: '*Amazon.com.Amazon*', type: family, errorAction: Log}
+  - !appx: {name: '*AmazonVideo.PrimeVideo*', type: family, errorAction: Log}
+  - !appx: {name: '*Asphalt8Airborne*', type: family, errorAction: Log}
+  - !appx: {name: '*AutodeskSketchBook*', type: family, errorAction: Log}
+  - !appx: {name: '*CaesarsSlotsFreeCasino*', type: family, errorAction: Log}
+  - !appx: {name: '*COOKINGFEVER*', type: family, errorAction: Log}
+  - !appx: {name: '*CyberLinkMediaSuiteEssentials*', type: family, errorAction: Log}
+  - !appx: {name: '*DisneyMagicKingdoms*', type: family, errorAction: Log}
+  - !appx: {name: '*.Disney*', type: family, errorAction: Log}
+  - !appx: {name: '*DrawboardPDF*', type: family, errorAction: Log}
+  - !appx: {name: '*FarmVille2CountryEscape*', type: family, errorAction: Log}
+  - !appx: {name: '*fitbit*', type: family, errorAction: Log}
+  - !appx: {name: '*iHeartRadio*', type: family, errorAction: Log}
+  - !appx: {name: '*Instagram*', type: family, errorAction: Log}
+  - !appx: {name: '*king.com.*', type: family, errorAction: Log}
+  - !appx: {name: '*MarchofEmpires*', type: family, errorAction: Log}

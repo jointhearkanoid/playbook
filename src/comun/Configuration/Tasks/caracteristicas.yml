@@ -1,0 +1,8 @@
+---
+title: Características opcionales
+description: Activa DirectPlay para juegos antiguos y quita características en desuso
+privilege: TrustedInstaller
+actions:
+  - !writeStatus: {status: 'Configurando características de Windows'}
+  - !powerShell: {command: '& .\Scripts\Caracteristicas.ps1 -Activar LegacyComponents,DirectPlay -Desactivar Recall,MicrosoftWindowsPowerShellV2Root,MicrosoftWindowsPowerShellV2,MSRDC-Infrastructure,Printing-Foundation-InternetPrinting-Client,WorkFolders-Client,WindowsMediaPlayer,Internet-Explorer-Optional-amd64,Printing-XPSServices-Features,FaxServicesClientPackage,SimpleTCP,MSMQ-Container', exeDir: true, weight: 100, errorAction: Log}
+  - !powerShell: {command: '& .\Scripts\Capacidades.ps1 -Quitar App.StepsRecorder,App.Support.QuickAssist,Browser.InternetExplorer,Media.WindowsMediaPlayer,Microsoft.Windows.WordPad,Print.Fax.Scan,XPS.Viewer,Analog.Holographic.Desktop', exeDir: true, weight: 60, errorAction: Log}

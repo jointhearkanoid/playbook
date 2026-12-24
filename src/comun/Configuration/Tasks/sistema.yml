@@ -1,0 +1,8 @@
+---
+title: Sistema
+description: Energía, arranque, NTFS y ajustes finales
+privilege: TrustedInstaller
+actions:
+  - !writeStatus: {status: 'Configurando el sistema'}
+  - !powerShell: {command: '& .\Scripts\Energia.ps1', exeDir: true, option: 'ultra-power', weight: 10, errorAction: Log}
+  - !powerShell: {command: '& .\Scripts\Sistema.ps1', exeDir: true, weight: 40, errorAction: Log}

@@ -1,0 +1,8 @@
+---
+title: Servicios de Xbox
+description: Solo Lite y Pro. XboxGipSvc se conserva porque lo usan los mandos por cable
+privilege: TrustedInstaller
+actions:
+  - !service: {name: 'XblAuthManager', operation: change, startup: 4}
+  - !service: {name: 'XblGameSave', operation: change, startup: 4}
+  - !service: {name: 'XboxNetApiSvc', operation: change, startup: 4}

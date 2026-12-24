@@ -1,0 +1,7 @@
+---
+title: Programas comunes
+description: Patch My PC, incluido en todas las ediciones
+privilege: TrustedInstaller
+actions:
+  - !writeStatus: {status: 'Descargando Patch My PC'}
+  - !download: {url: 'https://homeupdater.patchmypc.com/public/PatchMyPC-HomeUpdater-Portable.exe', destination: '%SystemDrive%\ArkanoidOS Program Hub\PROGRAMAS\PatchMyPC.exe', overwrite: true, weight: 60}
