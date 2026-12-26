@@ -1,0 +1,8 @@
+---
+title: Idiomas
+description: Quita los idiomas que ningún usuario del equipo utiliza
+privilege: TrustedInstaller
+option: 'remove-languages'
+actions:
+  - !writeStatus: {status: 'Quitando idiomas que no usas'}
+  - !powerShell: {command: '& .\Scripts\Idiomas.ps1', exeDir: true, weight: 60, errorAction: Log}

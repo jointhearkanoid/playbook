@@ -1,0 +1,16 @@
+---
+title: Personalización
+description: Fondos, sonido de inicio, visualizador de fotos y menú Inicio
+privilege: TrustedInstaller
+actions:
+  - !writeStatus: {status: 'Aplicando los fondos de ArkanoidOS', option: 'configure-wallpaper'}
+  - !powerShell: {command: '& .\Scripts\Fondos.ps1', exeDir: true, option: 'configure-wallpaper', weight: 20}
+  - !writeStatus: {status: 'Aplicando el sonido de inicio', option: 'startup-sound'}
+  - !powerShell: {command: '& .\Scripts\SonidoInicio.ps1', exeDir: true, option: 'startup-sound', runas: trustedInstaller, weight: 15, errorAction: Notify}
+  - !task: {path: 'Tasks\visualizador-fotos.yml'}
+  - !writeStatus: {status: 'Ordenando el menú Inicio'}
+  # El menú Inicio no debe estar abierto: al cerrarse volvería a guardar los mosaicos antiguos
+  - !taskKill: {name: 'StartMenuExperienceHost', errorAction: Ignore}
+  - !taskKill: {name: 'ShellExperienceHost', errorAction: Ignore}
+  - !powerShell: {command: '& .\Scripts\MenuInicio.ps1 -Restablecer', exeDir: true, option: 'reset-start', weight: 15, errorAction: Log}
+  - !powerShell: {command: '& .\Scripts\MenuInicio.ps1', exeDir: true, option: '!reset-start', weight: 15, errorAction: Log}

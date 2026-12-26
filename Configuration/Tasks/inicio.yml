@@ -1,0 +1,18 @@
+---
+title: Inicio
+description: Punto de restauración, cierre de procesos y copia del Program Hub
+privilege: TrustedInstaller
+actions:
+  - !writeStatus: {status: 'Preparando ArkanoidOS'}
+  - !powerShell: {command: '& .\Scripts\PuntoRestauracion.ps1', exeDir: true, weight: 20, errorAction: Log}
+  - !taskKill: {name: 'explorer', errorAction: Ignore}
+  - !taskKill: {name: 'SearchApp', errorAction: Ignore}
+  - !taskKill: {name: 'SearchHost', errorAction: Ignore}
+  - !taskKill: {name: 'RuntimeBroker', errorAction: Ignore}
+  - !taskKill: {name: 'TextInputHost', errorAction: Ignore}
+  - !taskKill: {name: 'ShellExperienceHost', errorAction: Ignore}
+  - !taskKill: {name: 'backgroundTaskHost', errorAction: Ignore}
+  - !taskKill: {name: 'Widgets', errorAction: Ignore}
+  - !registryValue: {path: 'HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Notifications\Settings\Windows.SystemToast.SecurityAndMaintenance', value: 'Enabled', type: REG_DWORD, data: '0'}
+  - !powerShell: {command: '& .\Scripts\ProgramHub.ps1', exeDir: true, weight: 20}
+  - !powerShell: {command: '& .\Scripts\Hosts.ps1', exeDir: true, weight: 5}

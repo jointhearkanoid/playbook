@@ -1,0 +1,7 @@
+---
+title: Apps en segundo plano
+description: 'Desactiva las apps en segundo plano'
+privilege: TrustedInstaller
+actions:
+  - !registryValue: {path: 'HKCU\Software\Microsoft\Windows\CurrentVersion\BackgroundAccessApplications', value: 'GlobalUserDisabled', type: REG_DWORD, data: '1'}
+  - !registryValue: {path: 'HKCU\Software\Microsoft\Windows\CurrentVersion\Search', value: 'BackgroundAppGlobalToggle', type: REG_DWORD, data: '0'}

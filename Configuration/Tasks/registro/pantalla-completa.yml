@@ -1,0 +1,11 @@
+---
+title: Pantalla completa
+description: 'Desactiva las optimizaciones de pantalla completa'
+privilege: TrustedInstaller
+actions:
+  - !registryValue: {path: 'HKCU\System\GameConfigStore', value: 'GameDVR_FSEBehaviorMode', type: REG_DWORD, data: '2'}
+  - !registryValue: {path: 'HKCU\System\GameConfigStore', value: 'GameDVR_HonorUserFSEBehaviorMode', type: REG_DWORD, data: '1'}
+  - !registryValue: {path: 'HKCU\System\GameConfigStore', value: 'GameDVR_DXGIHonorFSEWindowsCompatible', type: REG_DWORD, data: '1'}
+  - !registryValue: {path: 'HKCU\System\GameConfigStore', value: 'GameDVR_EFSEFeatureFlags', type: REG_DWORD, data: '0'}
+  - !registryKey: {path: 'HKCU\System\GameConfigStore\Children', operation: delete}
+  - !registryKey: {path: 'HKCU\System\GameConfigStore\Parents', operation: delete}

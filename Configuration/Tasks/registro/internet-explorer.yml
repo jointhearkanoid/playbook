@@ -1,0 +1,22 @@
+---
+title: Internet Explorer
+description: Ajustes del motor de Internet Explorer, que sigue en Windows aunque el navegador se quite
+privilege: TrustedInstaller
+actions:
+  # Sin esto, Invoke-WebRequest de PowerShell 5.1 falla hasta completar el asistente de Internet Explorer
+  - !registryValue: {path: 'HKLM\SOFTWARE\Policies\Microsoft\Internet Explorer\Main', value: 'DisableFirstRunCustomize', type: REG_DWORD, data: '1'}
+  # Página de inicio de Opciones de Internet
+  - !registryValue: {path: 'HKCU\SOFTWARE\Microsoft\Internet Explorer\Main', value: 'Start Page', type: REG_SZ, data: 'https://arkanoidos.com/'}
+  # Privacidad en los programas antiguos que muestran webs con este motor
+  - !registryValue: {path: 'HKLM\SOFTWARE\Policies\Microsoft\Internet Explorer\SQM', value: 'DisableCustomerImprovementProgram', type: REG_DWORD, data: '0'}
+  - !registryValue: {path: 'HKLM\SOFTWARE\Policies\Microsoft\Internet Explorer\Geolocation', value: 'PolicyDisableGeolocation', type: REG_DWORD, data: '1'}
+  - !registryValue: {path: 'HKLM\SOFTWARE\Policies\Microsoft\Internet Explorer\Suggested Sites', value: 'Enabled', type: REG_DWORD, data: '0'}
+  - !registryValue: {path: 'HKLM\SOFTWARE\Policies\Microsoft\Internet Explorer', value: 'AllowServicePoweredQSA', type: REG_DWORD, data: '0'}
+  # El filtro SmartScreen de Internet Explorer es independiente del de Microsoft Edge, que no se toca aquí
+  - !registryValue: {path: 'HKLM\SOFTWARE\Policies\Microsoft\Internet Explorer\PhishingFilter', value: 'EnabledV9', type: REG_DWORD, data: '0'}
+  # No guarda contraseñas de red ni conserva la caché al cerrar
+  - !registryValue: {path: 'HKCU\SOFTWARE\Microsoft\Windows\CurrentVersion\Internet Settings', value: 'DisablePasswordCaching', type: REG_DWORD, data: '1'}
+  - !registryValue: {path: 'HKCU\SOFTWARE\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Cache', value: 'Persistent', type: REG_DWORD, data: '0'}
+  - !registryValue: {path: 'HKLM\SOFTWARE\Policies\Microsoft\Windows\CurrentVersion\Internet Settings\Cache', value: 'Persistent', type: REG_DWORD, data: '0'}
+  # Sin sugerencias al escribir en el Explorador de archivos y en Ejecutar
+  - !registryValue: {path: 'HKLM\SOFTWARE\Policies\Microsoft\Explorer\AutoComplete', value: 'AutoSuggest', type: REG_SZ, data: 'no'}

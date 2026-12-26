@@ -1,0 +1,6 @@
+---
+title: Cuenta de Microsoft
+description: Solo Lite y Pro. Impide agregar cuentas de Microsoft nuevas; las que ya existen siguen iniciando sesión
+privilege: TrustedInstaller
+actions:
+  - !registryValue: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System', value: 'NoConnectedUser', type: REG_DWORD, data: '1'}

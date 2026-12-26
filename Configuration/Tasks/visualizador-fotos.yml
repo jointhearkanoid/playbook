@@ -1,0 +1,44 @@
+---
+title: Visualizador de fotos
+description: Reactiva el Visualizador de fotos clásico de Windows
+privilege: TrustedInstaller
+option: 'configure-lpv'
+actions:
+  - !writeStatus: {status: 'Reactivando el Visualizador de fotos clásico'}
+  - !registryValue: {path: 'HKLM\SOFTWARE\Classes\PhotoViewer.FileAssoc.Bitmap', value: 'ImageOptionFlags', type: REG_DWORD, data: '1'}
+  - !registryValue: {path: 'HKLM\SOFTWARE\Classes\PhotoViewer.FileAssoc.Bitmap\DefaultIcon', value: '', type: REG_EXPAND_SZ, data: '%SystemRoot%\System32\imageres.dll,-70'}
+  - !registryValue: {path: 'HKLM\SOFTWARE\Classes\PhotoViewer.FileAssoc.Bitmap\shell\open', value: 'MuiVerb', type: REG_EXPAND_SZ, data: '@%ProgramFiles%\Windows Photo Viewer\photoviewer.dll,-3043'}
+  - !registryValue: {path: 'HKLM\SOFTWARE\Classes\PhotoViewer.FileAssoc.Bitmap\shell\open\command', value: '', type: REG_EXPAND_SZ, data: '%SystemRoot%\System32\rundll32.exe "%ProgramFiles%\Windows Photo Viewer\PhotoViewer.dll", ImageView_Fullscreen %1'}
+  - !registryValue: {path: 'HKLM\SOFTWARE\Classes\PhotoViewer.FileAssoc.Bitmap\shell\open\DropTarget', value: 'Clsid', type: REG_SZ, data: '{FFE2A43C-56B9-4bf5-9A79-CC6D4285608A}'}
+  - !registryValue: {path: 'HKLM\SOFTWARE\Classes\PhotoViewer.FileAssoc.JFIF', value: 'ImageOptionFlags', type: REG_DWORD, data: '1'}
+  - !registryValue: {path: 'HKLM\SOFTWARE\Classes\PhotoViewer.FileAssoc.JFIF\DefaultIcon', value: '', type: REG_EXPAND_SZ, data: '%SystemRoot%\System32\imageres.dll,-72'}
+  - !registryValue: {path: 'HKLM\SOFTWARE\Classes\PhotoViewer.FileAssoc.JFIF\shell\open', value: 'MuiVerb', type: REG_EXPAND_SZ, data: '@%ProgramFiles%\Windows Photo Viewer\photoviewer.dll,-3043'}
+  - !registryValue: {path: 'HKLM\SOFTWARE\Classes\PhotoViewer.FileAssoc.JFIF\shell\open\command', value: '', type: REG_EXPAND_SZ, data: '%SystemRoot%\System32\rundll32.exe "%ProgramFiles%\Windows Photo Viewer\PhotoViewer.dll", ImageView_Fullscreen %1'}
+  - !registryValue: {path: 'HKLM\SOFTWARE\Classes\PhotoViewer.FileAssoc.JFIF\shell\open\DropTarget', value: 'Clsid', type: REG_SZ, data: '{FFE2A43C-56B9-4bf5-9A79-CC6D4285608A}'}
+  - !registryValue: {path: 'HKLM\SOFTWARE\Classes\PhotoViewer.FileAssoc.Jpeg', value: 'ImageOptionFlags', type: REG_DWORD, data: '1'}
+  - !registryValue: {path: 'HKLM\SOFTWARE\Classes\PhotoViewer.FileAssoc.Jpeg\DefaultIcon', value: '', type: REG_EXPAND_SZ, data: '%SystemRoot%\System32\imageres.dll,-72'}
+  - !registryValue: {path: 'HKLM\SOFTWARE\Classes\PhotoViewer.FileAssoc.Jpeg\shell\open', value: 'MuiVerb', type: REG_EXPAND_SZ, data: '@%ProgramFiles%\Windows Photo Viewer\photoviewer.dll,-3043'}
+  - !registryValue: {path: 'HKLM\SOFTWARE\Classes\PhotoViewer.FileAssoc.Jpeg\shell\open\command', value: '', type: REG_EXPAND_SZ, data: '%SystemRoot%\System32\rundll32.exe "%ProgramFiles%\Windows Photo Viewer\PhotoViewer.dll", ImageView_Fullscreen %1'}
+  - !registryValue: {path: 'HKLM\SOFTWARE\Classes\PhotoViewer.FileAssoc.Jpeg\shell\open\DropTarget', value: 'Clsid', type: REG_SZ, data: '{FFE2A43C-56B9-4bf5-9A79-CC6D4285608A}'}
+  - !registryValue: {path: 'HKLM\SOFTWARE\Classes\PhotoViewer.FileAssoc.Png', value: 'ImageOptionFlags', type: REG_DWORD, data: '1'}
+  - !registryValue: {path: 'HKLM\SOFTWARE\Classes\PhotoViewer.FileAssoc.Png\DefaultIcon', value: '', type: REG_EXPAND_SZ, data: '%SystemRoot%\System32\imageres.dll,-71'}
+  - !registryValue: {path: 'HKLM\SOFTWARE\Classes\PhotoViewer.FileAssoc.Png\shell\open', value: 'MuiVerb', type: REG_EXPAND_SZ, data: '@%ProgramFiles%\Windows Photo Viewer\photoviewer.dll,-3043'}
+  - !registryValue: {path: 'HKLM\SOFTWARE\Classes\PhotoViewer.FileAssoc.Png\shell\open\command', value: '', type: REG_EXPAND_SZ, data: '%SystemRoot%\System32\rundll32.exe "%ProgramFiles%\Windows Photo Viewer\PhotoViewer.dll", ImageView_Fullscreen %1'}
+  - !registryValue: {path: 'HKLM\SOFTWARE\Classes\PhotoViewer.FileAssoc.Png\shell\open\DropTarget', value: 'Clsid', type: REG_SZ, data: '{FFE2A43C-56B9-4bf5-9A79-CC6D4285608A}'}
+  - !registryValue: {path: 'HKLM\SOFTWARE\Classes\PhotoViewer.FileAssoc.Wdp', value: 'ImageOptionFlags', type: REG_DWORD, data: '1'}
+  - !registryValue: {path: 'HKLM\SOFTWARE\Classes\PhotoViewer.FileAssoc.Wdp\DefaultIcon', value: '', type: REG_EXPAND_SZ, data: '%SystemRoot%\System32\wmphoto.dll,-400'}
+  - !registryValue: {path: 'HKLM\SOFTWARE\Classes\PhotoViewer.FileAssoc.Wdp\shell\open', value: 'MuiVerb', type: REG_EXPAND_SZ, data: '@%ProgramFiles%\Windows Photo Viewer\photoviewer.dll,-3043'}
+  - !registryValue: {path: 'HKLM\SOFTWARE\Classes\PhotoViewer.FileAssoc.Wdp\shell\open\command', value: '', type: REG_EXPAND_SZ, data: '%SystemRoot%\System32\rundll32.exe "%ProgramFiles%\Windows Photo Viewer\PhotoViewer.dll", ImageView_Fullscreen %1'}
+  - !registryValue: {path: 'HKLM\SOFTWARE\Classes\PhotoViewer.FileAssoc.Wdp\shell\open\DropTarget', value: 'Clsid', type: REG_SZ, data: '{FFE2A43C-56B9-4bf5-9A79-CC6D4285608A}'}
+  - !registryValue: {path: 'HKLM\SOFTWARE\Microsoft\Windows Photo Viewer\Capabilities\FileAssociations', value: '.bmp', type: REG_SZ, data: 'PhotoViewer.FileAssoc.Bitmap'}
+  - !registryValue: {path: 'HKLM\SOFTWARE\Microsoft\Windows Photo Viewer\Capabilities\FileAssociations', value: '.dib', type: REG_SZ, data: 'PhotoViewer.FileAssoc.Bitmap'}
+  - !registryValue: {path: 'HKLM\SOFTWARE\Microsoft\Windows Photo Viewer\Capabilities\FileAssociations', value: '.jfif', type: REG_SZ, data: 'PhotoViewer.FileAssoc.JFIF'}
+  - !registryValue: {path: 'HKLM\SOFTWARE\Microsoft\Windows Photo Viewer\Capabilities\FileAssociations', value: '.jpe', type: REG_SZ, data: 'PhotoViewer.FileAssoc.Jpeg'}
+  - !registryValue: {path: 'HKLM\SOFTWARE\Microsoft\Windows Photo Viewer\Capabilities\FileAssociations', value: '.jpeg', type: REG_SZ, data: 'PhotoViewer.FileAssoc.Jpeg'}
+  - !registryValue: {path: 'HKLM\SOFTWARE\Microsoft\Windows Photo Viewer\Capabilities\FileAssociations', value: '.jpg', type: REG_SZ, data: 'PhotoViewer.FileAssoc.Jpeg'}
+  - !registryValue: {path: 'HKLM\SOFTWARE\Microsoft\Windows Photo Viewer\Capabilities\FileAssociations', value: '.jxr', type: REG_SZ, data: 'PhotoViewer.FileAssoc.Wdp'}
+  - !registryValue: {path: 'HKLM\SOFTWARE\Microsoft\Windows Photo Viewer\Capabilities\FileAssociations', value: '.png', type: REG_SZ, data: 'PhotoViewer.FileAssoc.Png'}
+  - !registryValue: {path: 'HKLM\SOFTWARE\Microsoft\Windows Photo Viewer\Capabilities\FileAssociations', value: '.tif', type: REG_SZ, data: 'PhotoViewer.FileAssoc.Tiff'}
+  - !registryValue: {path: 'HKLM\SOFTWARE\Microsoft\Windows Photo Viewer\Capabilities\FileAssociations', value: '.tiff', type: REG_SZ, data: 'PhotoViewer.FileAssoc.Tiff'}
+  - !registryValue: {path: 'HKLM\SOFTWARE\Microsoft\Windows Photo Viewer\Capabilities\FileAssociations', value: '.wdp', type: REG_SZ, data: 'PhotoViewer.FileAssoc.Wdp'}
+  - !powerShell: {command: '& .\Scripts\AsociarFotos.ps1', exeDir: true, weight: 2}

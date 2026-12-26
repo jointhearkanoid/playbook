@@ -1,0 +1,9 @@
+---
+title: Microsoft Store
+description: 'Quita Microsoft Store y el reproductor multimedia'
+privilege: TrustedInstaller
+actions:
+  - !writeStatus: {status: 'Quitando Microsoft Store'}
+  - !appx: {name: '*Microsoft.StorePurchaseApp*', type: family, errorAction: Log}
+  - !appx: {name: '*Microsoft.WindowsStore*', type: family, errorAction: Log}
+  - !appx: {name: '*Microsoft.ZuneMusic*', type: family, errorAction: Log}

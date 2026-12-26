@@ -1,0 +1,9 @@
+---
+title: Limpieza profunda
+description: Experimental. Deja sin efecto los componentes de telemetría, demostración y encuestas
+privilege: TrustedInstaller
+actions:
+  # Hasta 23H2 se quitan del almacén de componentes. Desde 24H2, Windows los repara desde ahí: se borran sus archivos y
+  # servicios, y se bloquean sus programas para que no vuelvan a funcionar aunque se repongan
+  - !task: {path: 'Tasks\limpieza-profunda\componentes.yml'}
+  - !task: {path: 'Tasks\limpieza-profunda\archivos.yml'}

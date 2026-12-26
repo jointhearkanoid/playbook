@@ -1,0 +1,6 @@
+---
+title: Ubicacion
+description: 'Desactiva la ubicacion para la cuenta y las apps'
+privilege: TrustedInstaller
+actions:
+  - !registryValue: {path: 'HKCU\Software\Microsoft\Windows\CurrentVersion\CapabilityAccessManager\ConsentStore\location', value: 'Value', type: REG_SZ, data: 'Deny'}

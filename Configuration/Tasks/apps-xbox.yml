@@ -1,0 +1,16 @@
+---
+title: Apps de Xbox
+description: 'Quita las apps y servicios de Xbox'
+privilege: TrustedInstaller
+actions:
+  - !writeStatus: {status: 'Quitando los servicios de Xbox'}
+  - !appx: {name: '*Microsoft.GamingApp*', type: family, errorAction: Log}
+  - !appx: {name: '*Microsoft.GamingServices*', type: family, errorAction: Log}
+  - !appx: {name: '*Microsoft.XboxApp*', type: family, errorAction: Log}
+  - !appx: {name: '*Microsoft.Xbox.TCUI*', type: family, errorAction: Log}
+  - !appx: {name: '*Microsoft.XboxGameOverlay*', type: family, errorAction: Log}
+  - !appx: {name: '*XboxGameCallableUI*', type: family, errorAction: Log}
+  - !appx: {name: '*XboxSpeechToTextOverlay*', type: family, errorAction: Log}
+  - !appx: {name: '*Microsoft.XboxIdentityProvider*', type: family, errorAction: Log}
+  - !appx: {name: '*Microsoft.XboxGamingOverlay*', type: family, errorAction: Log}
+  - !scheduledTask: {path: '\Microsoft\XblGameSave\XblGameSaveTask', operation: disable, errorAction: Ignore}
