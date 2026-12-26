@@ -1,7 +1,9 @@
 ---
 title: Programas comunes
-description: Patch My PC, incluido en todas las ediciones
+description: Patch My PC y el .NET que necesita, incluidos en todas las ediciones
 privilege: TrustedInstaller
 actions:
   - !writeStatus: {status: 'Descargando Patch My PC'}
   - !download: {url: 'https://homeupdater.patchmypc.com/public/PatchMyPC-HomeUpdater-Portable.exe', destination: '%SystemDrive%\ArkanoidOS Program Hub\PROGRAMAS\PatchMyPC.exe', overwrite: true, weight: 60}
+  - !writeStatus: {status: 'Instalando .NET para Patch My PC'}
+  - !powerShell: {command: '& .\Scripts\NetNecesario.ps1', exeDir: true, weight: 40, errorAction: Notify}

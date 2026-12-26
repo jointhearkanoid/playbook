@@ -89,6 +89,8 @@ actions:
   - !appx: {name: '*Microsoft.StartExperiencesApp*', type: family, errorAction: Log}
   - !appx: {name: '*Microsoft.WidgetsPlatformRuntime*', type: family, errorAction: Log}
   - !appx: {name: '*Microsoft.Office.ActionsServer*', type: family, errorAction: Log}
+  - !appx: {name: '*WhatsAppDesktop*', type: family, errorAction: Log}
+  - !appx: {name: '*AdobeCreativeCloudExpress*', type: family, errorAction: Log}
   # Recuperadas de los presets originales de ArkanoidOS (MSPaint es Paint 3D)
   - !appx: {name: '*Microsoft.MSPaint*', type: family, errorAction: Log}
   - !appx: {name: '*Microsoft.MicrosoftStickyNotes*', type: family, errorAction: Log}

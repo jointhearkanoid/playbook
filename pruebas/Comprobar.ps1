@@ -107,6 +107,25 @@ Test-Punto 'La información del sistema dice ArkanoidOS' { $modelo -like 'Arkano
 Test-Punto 'Existe el Menú Extendido' { (Test-Path 'Registry::HKEY_CLASSES_ROOT\Directory\Background\shell\Z002XDV\shell') -and (Test-Path 'Registry::HKEY_CLASSES_ROOT\Directory\Background\shell\Z004BBN\shell\Z007TLG') }
 Test-Punto 'Están los iconos del Program Hub' { @(Get-ChildItem "$hub\ICONOS" -Filter *.ico -ErrorAction SilentlyContinue).Count -ge 6 }
 Test-Punto 'Se descargó Patch My PC' { (Test-Path "$hub\PROGRAMAS\PatchMyPC.exe") -and (Get-Item "$hub\PROGRAMAS\PatchMyPC.exe").Length -gt 1MB }
+Test-Punto 'Está el .NET que necesita Patch My PC' {
+    $texto = [Text.Encoding]::GetEncoding(28591).GetString([IO.File]::ReadAllBytes("$hub\PROGRAMAS\PatchMyPC.exe"))
+    if ($texto -notmatch '"name":\s*"Microsoft\.WindowsDesktop\.App",\s*"version":\s*"(\d+)\.') { return $true }
+    $version = $Matches[1]
+    if (Test-Path "$env:ProgramFiles\dotnet\shared\Microsoft.WindowsDesktop.App\$version.*") { $true } else { "falta .NET $version" }
+}
+$sobran = 'OutlookForWindows|SolitaireCollection|WhatsApp|LinkedIn|AdobeCreativeCloudExpress|WindowsAlarms'
+Test-Punto 'No están las apps que se quitan (Outlook, Solitario, WhatsApp...)' {
+    $quedan = @(Get-AppxPackage | Where-Object Name -match $sobran | ForEach-Object Name)
+    if ($quedan) { "quedan: $($quedan -join ', ')" } else { $true }
+}
+if ($build -ge 26100 -and (Get-Valor 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Explorer' ConfigureStartPins) -eq 1) {
+    Test-Punto 'El menú Inicio no tiene anclajes de esas apps' {
+        $copia = Join-Path $env:TEMP "arkanoidos-inicio-$PID.json"
+        try { Export-StartLayout -Path $copia; $texto = Get-Content $copia -Raw } finally { Remove-Item $copia -Force -ErrorAction SilentlyContinue }
+        $quedan = @([regex]::Matches($texto, $sobran, 'IgnoreCase') | ForEach-Object Value | Select-Object -Unique)
+        if ($quedan) { "quedan: $($quedan -join ', ')" } else { $true }
+    }
+}
 Test-Punto 'El archivo hosts tiene el bloque de ArkanoidOS' { (Get-Content "$env:SystemRoot\System32\drivers\etc\hosts" -Raw) -match '>>> ArkanoidOS' }
 Test-Punto 'La telemetría está desactivada' { (Get-Valor 'HKLM:\SYSTEM\CurrentControlSet\Services\DiagTrack' Start) -in $null, 4 }
 

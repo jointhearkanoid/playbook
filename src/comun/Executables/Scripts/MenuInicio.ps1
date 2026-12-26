@@ -1,12 +1,16 @@
 ﻿# Prepara el menú Inicio de las cuentas nuevas y quita de la barra de tareas los anclajes de apps que ya no están.
 # Con -Restablecer también vacía el menú Inicio de las cuentas que ya existen.
 # El método para restablecerlo viene del STARTMENU.cmd de ReviOS (Revision Project).
+# Desde Windows 11 24H2 no basta: Windows repone sus anclajes (Outlook, LinkedIn, WhatsApp...), así que se fijan
+# los de ArkanoidOS con la directiva ConfigureStartPins. "applyOnce" los pone una sola vez y luego se pueden cambiar.
 param(
     [switch]$Restablecer,
     # Solo para pruebas
     [string[]]$Usuarios = @([Microsoft.Win32.Registry]::Users.GetSubKeyNames() -match '^(S-1-5-21-[\d-]+|AME_UserHive_[^_]+)$' | ForEach-Object { "Registry::HKEY_USERS\$_" }),
     [string]$PerfilNuevo = "$env:SystemDrive\Users\Default\AppData\Local",
-    [int]$Compilacion = [Environment]::OSVersion.Version.Build
+    [int]$Compilacion = [Environment]::OSVersion.Version.Build,
+    [string]$Directiva = 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\Explorer',
+    [string]$CarpetaAnclajes = "$env:SystemDrive\ArkanoidOS Program Hub\MENU INICIO"
 )
 $ErrorActionPreference = 'Stop'
 $origen = Join-Path (Split-Path $PSScriptRoot) 'Inicio'
@@ -88,6 +92,16 @@ function Repair-Barra([string]$clave, [string]$roaming) {
 }
 
 Set-Diseño $PerfilNuevo
+if ($Restablecer -and $Compilacion -ge 26100) {
+    # El archivo debe quedarse en el equipo: Windows lo lee cuando cada cuenta inicia sesión
+    New-Item -ItemType Directory $CarpetaAnclajes -Force | Out-Null
+    $anclajes = [ordered]@{ applyOnce = $true; pinnedList = @($json.pinnedList) } | ConvertTo-Json -Depth 5 -Compress
+    [IO.File]::WriteAllText("$CarpetaAnclajes\Anclajes.json", $anclajes, (New-Object Text.UTF8Encoding($false)))
+    if (-not (Test-Path $Directiva)) { New-Item $Directiva -Force | Out-Null }
+    Set-ItemProperty $Directiva -Name ConfigureStartPins -Value 1 -Type DWord
+    Set-ItemProperty $Directiva -Name ConfigureStartPinsJSON -Value "$CarpetaAnclajes\Anclajes.json" -Type ExpandString
+    Write-Host 'Anclajes de ArkanoidOS fijados'
+}
 $shell = New-Object -ComObject WScript.Shell
 foreach ($usuario in $Usuarios) {
     $carpetas = Get-ItemProperty "$usuario\Software\Microsoft\Windows\CurrentVersion\Explorer\Shell Folders" -ErrorAction SilentlyContinue

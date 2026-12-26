@@ -19,10 +19,12 @@ Haz primero la A completa y después la B. Con 8 GB de RAM, no enciendas las dos
 | Pro 15.0 | LTSC 2021 (19044), con limpieza profunda | Correcto, 24 de diciembre de 2026 |
 | Lite 15.0 | Windows 10 22H2 (19045) | Correcto, 24 de diciembre de 2026 |
 | Plus 15.0 | Windows 10 22H2 (19045) | Correcto, 24 de diciembre de 2026 |
+| Lite 15.0 | Windows 11 | Correcto, 26 de diciembre de 2026 |
+| Plus 15.0 | Windows 11 (26300) | Correcto, 26 de diciembre de 2026 |
 
 La limpieza del menú Inicio y la barra de tareas está probada en Lite y Plus.
 
-Sin probar todavía: Windows 11 y las ediciones VIP.
+Sin probar todavía: las ediciones VIP.
 
 ## 1. Consigue las ISO
 
@@ -110,6 +112,7 @@ Muestra cada punto como `OK` o `FALLA` y deja un `.zip` en el escritorio con los
 - [ ] El clic derecho en el escritorio muestra **ArkanoidOS Program Hub** y **#NaciónArkanoidOS**, con sus iconos.
 - [ ] Los enlaces abren el navegador y Patch My PC se inicia.
 - [ ] Se ve el fondo de ArkanoidOS.
+- [ ] En Windows 11, el menú Inicio solo tiene los anclajes de ArkanoidOS. Si anclas o quitas una app y reinicias, el cambio se conserva.
 - [ ] El menú Inicio no tiene mosaicos de apps quitadas, y la barra de tareas no tiene huecos.
 - [ ] Hay Internet.
 
