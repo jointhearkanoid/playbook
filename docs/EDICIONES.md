@@ -11,7 +11,7 @@
 | OneDrive | Opción (sí) | Opción (sí) | Opción (sí) | Opción (sí) |
 | Idiomas que nadie usa | Opción (sí) | Opción (sí) | Opción (sí) | Opción (sí) |
 | Microsoft Edge | Opción (no) | Opción (no) | Opción (no) | Opción (no) |
-| Copilot, Recall y widgets (Windows 11) | Sí | Sí | - | Sí |
+| Copilot, Recall y widgets (Windows 11) | Sí | Sí | Sí | Sí |
 | Apps de Xbox | Sí | Opción (no) | Sí | Opción (no) |
 | Servicios de Xbox | Sí | No | Sí | No |
 | Microsoft Store y reproductor multimedia | Sí | No | Sí | No |

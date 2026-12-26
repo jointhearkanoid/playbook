@@ -6,6 +6,7 @@ Primera versión con todas las ediciones construidas desde un solo código.
 
 ### Nuevo
 - Compatibilidad con Windows 11 24H2, 25H2 y 26H2, y en Lite también con Windows 10 hasta 22H2.
+- Pro admite Windows 11 Enterprise LTSC 2024.
 - Se desactivan Copilot, Recall, Click to Do y los widgets, y se quitan las apps nuevas (Teams, Outlook, Dev Home, Copilot...).
 - Ediciones VIP: un Playbook aparte por Mecenas, construido con los presets y archivos que envíe.
 - Pantallas de opciones en AME Wizard. Las opciones que ya usaba el código (`remove-edge`, `remove-onedrive`, `configure-wallpaper`, `configure-lpv`) no se ofrecían en ninguna pantalla y nunca se ejecutaban.

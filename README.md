@@ -21,9 +21,9 @@ For more detailed information, see our documentation [here](https://docs.arkanoi
 
 | | Lite | + (Plus) | Pro | VIP |
 |---|---|---|---|---|
-| Made for | Low-end PCs | Mid to high-end PCs | Windows 10 Enterprise LTSC | Patrons, one custom build each |
+| Made for | Low-end PCs | Mid to high-end PCs | Windows 10 and 11 Enterprise LTSC | Patrons, one custom build each |
 | Windows 10 builds | `17763` `18362` `18363` `19041` to `19045` | `19043` `19044` `19045` | `17763` `19044` | Same as Plus |
-| Windows 11 builds | `22000` `22621` `22631` `26100` `26200` `26300` (21H2 to 26H2) | `22000` `22621` `22631` `26100` `26200` `26300` (21H2 to 26H2) | - | Same as Plus |
+| Windows 11 builds | `22000` `22621` `22631` `26100` `26200` `26300` (21H2 to 26H2) | `22000` `22621` `22631` `26100` `26200` `26300` (21H2 to 26H2) | `26100` (LTSC 2024) | Same as Plus |
 
 Any other build, by now, **is not** supported by HELIOS Tech Labs. See [docs/EDICIONES.md](docs/EDICIONES.md) for everything each edition keeps, removes and adds.
 

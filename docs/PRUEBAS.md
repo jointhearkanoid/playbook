@@ -1,15 +1,16 @@
 # Probar ArkanoidOS Pro en VMware Workstation
 
-Pro se basa en dos versiones de Windows que guardan el sonido de inicio en archivos distintos, así que hay que probar las dos:
+Pro se basa en tres versiones de Windows, y LTSC 2019 guarda el sonido de inicio en otro archivo, así que hay que probarlas todas:
 
 | Máquina | Windows | Compilación | Archivo del sonido |
 |---|---|---|---|
 | A | Windows 10 Enterprise LTSC 2021 | 19044 | `imageres.dll.mun` |
 | B | Windows 10 Enterprise LTSC 2019 | 17763 | `imageres.dll` |
+| C | Windows 11 Enterprise LTSC 2024 | 26100 | `imageres.dll.mun` |
 
 Los nombres de los menús son los de VMware Workstation Pro 26 en español. Si usas VirtualBox, mira la [tabla de equivalencias](#con-virtualbox).
 
-Haz primero la A completa y después la B. Con 8 GB de RAM, no enciendas las dos a la vez. Cada una ocupa unos 25 GB con su instantánea; si te falta espacio, borra la A antes de crear la B.
+Haz primero la A completa y después la B. La C se crea como cualquier máquina de Windows 11 (mira el final de esta guía). Con 8 GB de RAM, no enciendas dos a la vez. Cada una ocupa unos 25 GB con su instantánea; si te falta espacio, borra la A antes de crear la B.
 
 ## Resultados
 
@@ -17,12 +18,13 @@ Haz primero la A completa y después la B. Con 8 GB de RAM, no enciendas las dos
 |---|---|---|
 | Pro 15.0 | LTSC 2019 (17763) | Correcto, 23 de diciembre de 2026 |
 | Pro 15.0 | LTSC 2021 (19044), con limpieza profunda | Correcto, 24 de diciembre de 2026 |
+| Pro 15.0 | LTSC 2024 (26100) | Correcto, 26 de diciembre de 2026 |
 | Lite 15.0 | Windows 10 22H2 (19045) | Correcto, 24 de diciembre de 2026 |
 | Plus 15.0 | Windows 10 22H2 (19045) | Correcto, 24 de diciembre de 2026 |
 | Lite 15.0 | Windows 11 | Correcto, 26 de diciembre de 2026 |
 | Plus 15.0 | Windows 11 (26300) | Correcto, 26 de diciembre de 2026 |
 
-La limpieza del menú Inicio y la barra de tareas está probada en Lite y Plus.
+La limpieza del menú Inicio y la barra de tareas está probada en Lite, Plus y Pro (LTSC 2024).
 
 Sin probar todavía: las ediciones VIP.
 

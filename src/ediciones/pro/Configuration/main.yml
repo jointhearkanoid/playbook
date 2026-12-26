@@ -1,6 +1,6 @@
 ---
 title: ArkanoidOS Pro
-description: Windows 10 Enterprise LTSC
+description: Windows 10 y 11 Enterprise LTSC
 privilege: TrustedInstaller
 actions:
   - !task: {path: 'Tasks\inicio.yml'}
