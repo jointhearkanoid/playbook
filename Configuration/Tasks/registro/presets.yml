@@ -1,0 +1,12 @@
+---
+title: Presets originales
+description: 'Equivalentes de los componentes que se quitaban con NTLite y WinToolkit'
+privilege: TrustedInstaller
+actions:
+  # Animación del primer inicio de sesión
+  - !registryValue: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System', value: 'EnableFirstLogonAnimation', type: REG_DWORD, data: '0'}
+  # Asistencia remota y conexiones entrantes de Escritorio remoto
+  - !registryValue: {path: 'HKLM\SYSTEM\CurrentControlSet\Control\Remote Assistance', value: 'fAllowToGetHelp', type: REG_DWORD, data: '0'}
+  - !registryValue: {path: 'HKLM\SYSTEM\CurrentControlSet\Control\Terminal Server', value: 'fDenyTSConnections', type: REG_DWORD, data: '1'}
+  # Contraseña de imagen
+  - !registryValue: {path: 'HKLM\SOFTWARE\Policies\Microsoft\Windows\System', value: 'BlockDomainPicturePassword', type: REG_DWORD, data: '1'}

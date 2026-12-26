@@ -1,0 +1,8 @@
+---
+title: Compresión de la unidad
+description: Comprime los archivos de Windows (CompactOS) para ahorrar espacio
+privilege: TrustedInstaller
+option: 'compact-os'
+actions:
+  - !writeStatus: {status: 'Comprimiendo Windows (puede tardar)'}
+  - !cmd: {command: 'compact.exe /CompactOS:always', weight: 200, errorAction: Log}

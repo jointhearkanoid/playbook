@@ -1,0 +1,23 @@
+---
+title: Registro
+description: Ajustes de registro que comparten todas las ediciones
+privilege: TrustedInstaller
+actions:
+  - !task: {path: 'Tasks\registro\privacidad.yml'}
+  - !task: {path: 'Tasks\registro\telemetria.yml'}
+  - !task: {path: 'Tasks\registro\sincronizacion.yml'}
+  - !task: {path: 'Tasks\registro\apps-no-deseadas.yml'}
+  - !task: {path: 'Tasks\registro\segundo-plano.yml'}
+  - !task: {path: 'Tasks\registro\ubicacion.yml'}
+  - !task: {path: 'Tasks\registro\cortana.yml'}
+  - !task: {path: 'Tasks\registro\ia.yml'}
+  - !task: {path: 'Tasks\registro\internet-explorer.yml'}
+  - !task: {path: 'Tasks\registro\oobe.yml'}
+  - !task: {path: 'Tasks\registro\requisitos-windows-11.yml'}
+  - !task: {path: 'Tasks\registro\apps-retiradas.yml'}
+  - !task: {path: 'Tasks\registro\rendimiento.yml'}
+  - !task: {path: 'Tasks\registro\prioridad-juegos.yml'}
+  - !task: {path: 'Tasks\registro\pantalla-completa.yml'}
+  - !task: {path: 'Tasks\registro\raton.yml'}
+  - !task: {path: 'Tasks\registro\internet.yml'}
+  - !task: {path: 'Tasks\registro\presets.yml'}

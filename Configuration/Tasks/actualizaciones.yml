@@ -1,0 +1,12 @@
+---
+title: Windows Update
+description: Fija la versión de Windows y aplica el modo de actualización elegido
+privilege: TrustedInstaller
+actions:
+  - !writeStatus: {status: 'Configurando Windows Update'}
+  - !powerShell: {command: '& .\Scripts\FijarVersion.ps1', exeDir: true, weight: 2}
+  - !registryValue: {path: 'HKLM\SOFTWARE\Policies\Microsoft\WindowsStore', value: 'DisableOSUpgrade', type: REG_DWORD, data: '1'}
+  - !registryValue: {path: 'HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU', value: 'NoAutoRebootWithLoggedOnUsers', type: REG_DWORD, data: '1'}
+  # Avisar antes de descargar
+  - !registryValue: {path: 'HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU', value: 'NoAutoUpdate', type: REG_DWORD, data: '0', option: 'updates-notify'}
+  - !registryValue: {path: 'HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU', value: 'AUOptions', type: REG_DWORD, data: '2', option: 'updates-notify'}

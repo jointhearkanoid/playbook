@@ -1,0 +1,11 @@
+---
+title: Servicios de red y diagnóstico
+description: Solo Lite y Pro. Plus y VIP conservan todos los servicios de red
+privilege: TrustedInstaller
+actions:
+  - !service: {name: 'NetBT', operation: change, startup: 4}
+  - !service: {name: 'tcpipreg', operation: change, startup: 4}
+  - !service: {name: 'Ndu', operation: change, startup: 4}
+  - !service: {name: 'DPS', operation: change, startup: 4}
+  - !service: {name: 'WdiServiceHost', operation: change, startup: 4}
+  - !service: {name: 'WdiSystemHost', operation: change, startup: 4}

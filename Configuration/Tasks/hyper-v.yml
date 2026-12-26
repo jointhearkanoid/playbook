@@ -1,0 +1,8 @@
+---
+title: Hyper-V
+description: Solo Lite y Pro. Desactiva Hyper-V, WSL y Windows Sandbox
+privilege: TrustedInstaller
+actions:
+  - !writeStatus: {status: 'Desactivando Hyper-V'}
+  - !powerShell: {command: '& .\Scripts\Caracteristicas.ps1 -Desactivar Microsoft-Hyper-V-All,HypervisorPlatform,VirtualMachinePlatform,Microsoft-Windows-Subsystem-Linux,Containers-DisposableClientVM', exeDir: true, weight: 60, errorAction: Log}
+  - !appx: {name: '*MicrosoftCorporationII.WindowsSubsystemForLinux*', type: family, errorAction: Log}

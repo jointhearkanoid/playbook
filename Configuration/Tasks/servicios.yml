@@ -1,0 +1,38 @@
+---
+title: Servicios
+description: Servicios que se desactivan en todas las ediciones
+privilege: TrustedInstaller
+actions:
+  - !writeStatus: {status: 'Configurando servicios'}
+  - !service: {name: 'Beep', operation: change, startup: 4}
+  - !service: {name: 'GraphicsPerfSvc', operation: change, startup: 4}
+  - !service: {name: 'dam', operation: change, startup: 4}
+  - !service: {name: 'GpuEnergyDrv', operation: change, startup: 4}
+  - !service: {name: 'Telemetry', operation: change, startup: 4}
+  - !service: {name: 'diagnosticshub.standardcollector.service', operation: change, startup: 4}
+  - !service: {name: 'WerSvc', operation: change, startup: 4}
+  - !service: {name: 'DiagTrack', operation: change, startup: 4}
+  - !service: {name: 'dmwappushservice', operation: change, startup: 4}
+  - !service: {name: 'wisvc', operation: change, startup: 4}
+  - !service: {name: 'PcaSvc', operation: change, startup: 4}
+  - !service: {name: 'Wecsvc', operation: change, startup: 4}
+  - !service: {name: 'RetailDemo', operation: change, startup: 4}
+  - !service: {name: 'InventorySvc', operation: change, startup: 4}
+  # De los presets: registro remoto, pagos NFC, PC compartido, fax, infrarrojos, BranchCache, control parental y realidad mixta
+  - !service: {name: 'RemoteRegistry', operation: change, startup: 4}
+  - !service: {name: 'WalletService', operation: change, startup: 4}
+  - !service: {name: 'SEMgrSvc', operation: change, startup: 4}
+  - !service: {name: 'shpamsvc', operation: change, startup: 4}
+  - !service: {name: 'AssignedAccessManagerSvc', operation: change, startup: 4}
+  - !service: {name: 'Fax', operation: change, startup: 4}
+  - !service: {name: 'irmon', operation: change, startup: 4}
+  - !service: {name: 'PeerDistSvc', operation: change, startup: 4}
+  - !service: {name: 'WMPNetworkSvc', operation: change, startup: 4}
+  - !service: {name: 'WpcMonSvc', operation: change, startup: 4}
+  - !service: {name: 'MapsBroker', operation: change, startup: 4}
+  - !service: {name: 'spectrum', operation: change, startup: 4}
+  - !service: {name: 'perceptionsimulation', operation: change, startup: 4}
+  - !service: {name: 'MixedRealityOpenXRSvc', operation: change, startup: 4}
+  - !service: {name: 'SharedRealitySvc', operation: change, startup: 4}
+  - !service: {name: 'edgeupdate', operation: change, startup: 3}
+  - !powerShell: {command: '& .\Scripts\AgruparServicios.ps1', exeDir: true, weight: 20, errorAction: Log}

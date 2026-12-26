@@ -1,0 +1,15 @@
+---
+title: Windows Update desactivado
+description: Solo Lite y Pro. Apaga Windows Update por completo; docs/EDICIONES.md explica cómo revertirlo
+privilege: TrustedInstaller
+option: 'updates-disabled'
+actions:
+  - !registryValue: {path: 'HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate\AU', value: 'NoAutoUpdate', type: REG_DWORD, data: '1'}
+  - !registryValue: {path: 'HKLM\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate', value: 'DisableWindowsUpdateAccess', type: REG_DWORD, data: '1'}
+  - !registryValue: {path: 'HKLM\SOFTWARE\Policies\Microsoft\Windows\DriverSearching', value: 'DontSearchWindowsUpdate', type: REG_DWORD, data: '1'}
+  - !scheduledTask: {path: '\Microsoft\Windows\WindowsUpdate\Scheduled Start', operation: disable, errorAction: Ignore}
+  - !service: {name: 'wuauserv', operation: stop, errorAction: Log}
+  - !service: {name: 'UsoSvc', operation: stop, errorAction: Log}
+  - !service: {name: 'wuauserv', operation: change, startup: 4}
+  - !service: {name: 'UsoSvc', operation: change, startup: 4}
+  - !service: {name: 'WaaSMedicSvc', operation: change, startup: 4}

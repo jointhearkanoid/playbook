@@ -1,0 +1,27 @@
+ArkanoidOS Playbooks
+Copyright (c) 2024-2026 ArkanoidOS Project (HELIOS TechLabs)
+https://github.com/jointhearkanoid/playbook
+
+Licencia: Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+https://creativecommons.org/licenses/by-sa/4.0/
+El texto completo, con la ausencia de garantías, está en LICENSE-CC-BY-SA.
+
+Puedes compartir y modificar este Playbook, también con fines comerciales, si das crédito, indicas tus cambios y usas
+la misma licencia. Los nombres y logotipos de ArkanoidOS y de terceros no forman parte de la licencia.
+
+
+ReviOS Playbook, de Revision (meetrevision) y sus colaboradores
+https://github.com/meetrevision/playbook
+Licencia: CC BY-SA 4.0
+
+Este Playbook contiene partes de ReviOS modificadas por ArkanoidOS:
+- Ajustes de registro de privacidad, telemetría, primer inicio, apps retiradas y requisitos de Windows 11.
+- Parte de la lista de servicios, del archivo hosts y de la estructura de playbook.conf.
+- Los scripts OneDrive, Energia, AgruparServicios, Limpieza, Sistema, MenuInicio y Edge, reescritos en PowerShell
+  o adaptados a partir de los suyos.
+
+ArkanoidOS es un proyecto independiente. Revision no lo patrocina, respalda ni ofrece soporte para él.
+
+
+Los programas opcionales (Rainmeter, Lively Wallpaper, PowerToys, Winaero Tweaker y Patch My PC) no van incluidos:
+se descargan de sus fuentes oficiales y conservan su propia licencia.

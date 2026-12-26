@@ -1,0 +1,14 @@
+---
+title: Identidad
+description: Información del sistema de ArkanoidOS Lite
+privilege: TrustedInstaller
+actions:
+  - !writeStatus: {status: 'Aplicando la identidad de ArkanoidOS Lite'}
+  - !registryValue: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\OEMInformation', value: 'Manufacturer', type: REG_SZ, data: 'Rayden_Berzerk409, líder de HELIOS Tech Labs'}
+  - !registryValue: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\OEMInformation', value: 'SupportURL', type: REG_SZ, data: 'https://docs.arkanoidos.com/'}
+  - !registryValue: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\OEMInformation', value: 'Model', type: REG_SZ, data: 'ArkanoidOS 10 Lite v15.1 (Playbook Edition)', builds: ['<22000']}
+  - !registryValue: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\OEMInformation', value: 'Model', type: REG_SZ, data: 'ArkanoidOS 11 Lite v15.1 (Playbook Edition)', builds: ['>=22000']}
+  - !registryValue: {path: 'HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion', value: 'EditionSubVersion', type: REG_SZ, data: 'ArkanoidOS'}
+  - !registryValue: {path: 'HKLM\SOFTWARE\Microsoft\Windows NT\CurrentVersion', value: 'RegisteredOrganization', type: REG_SZ, data: 'ArkanoidOS Lite v15.1'}
+  - !cmd: {command: 'bcdedit /set {current} description "ArkanoidOS 10 Lite v15.1"', builds: ['<22000'], errorAction: Log}
+  - !cmd: {command: 'bcdedit /set {current} description "ArkanoidOS 11 Lite v15.1"', builds: ['>=22000'], errorAction: Log}
