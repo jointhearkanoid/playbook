@@ -1,5 +1,19 @@
 # Cambios
 
+## 15.1 (Canary)
+
+### Nuevo
+- La limpieza profunda funciona también en Windows 11 24H2, 25H2 y 26H2, incluida LTSC 2024 en Pro. En esas versiones no quita paquetes, porque Windows los repara: borra los archivos y servicios de telemetría, demostración y encuestas, bloquea sus programas y compacta el almacén de componentes tras reiniciar.
+- En Lite, Plus y VIP se puede elegir si quitar Cámara y Notas rápidas. Vienen marcadas.
+
+### Corregido
+- OneDrive ya no se instala en las cuentas nuevas. Su desinstalación usa un script nuevo, sin una lista fija de claves que cambiaba con cada versión.
+- Un ajuste de Internet Explorer activaba su programa de mejora de la experiencia en lugar de desactivarlo.
+
+### Cambiado
+- Los ajustes de Internet Explorer pasan de 58 a 11. Se quitan los del navegador, que ya se desinstala.
+- La licencia pasa a CC BY-SA 4.0, la que usa ReviOS desde octubre de 2025. Los créditos están en `CREDITOS.txt`.
+
 ## 15.0
 
 Primera versión con todas las ediciones construidas desde un solo código.

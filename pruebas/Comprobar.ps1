@@ -135,6 +135,18 @@ Add-Dato 'Windows Update' $(if ($wu -eq 4) { 'desactivado' } else { 'activo' })
 Add-Dato 'Versión fijada' (Get-Valor 'HKLM:\SOFTWARE\Policies\Microsoft\Windows\WindowsUpdate' TargetReleaseVersionInfo)
 Add-Dato 'Edge' $(if (Test-Path "${env:ProgramFiles(x86)}\Microsoft\Edge\Application\msedge.exe") { 'instalado' } else { 'no está' })
 Add-Dato 'OneDrive' $(if (Test-Path "$env:LOCALAPPDATA\Microsoft\OneDrive\OneDrive.exe") { 'instalado' } else { 'no está' })
+if ($build -ge 26100) {
+    $bloqueo = Get-Valor "$cv\Image File Execution Options\CompatTelRunner.exe" Debugger
+    Add-Dato 'Limpieza profunda' $(if ($bloqueo) { 'aplicada' } else { 'no se eligió' })
+    if ($bloqueo) {
+        Test-Punto 'El censo del equipo no se ejecuta' { -not (Get-ScheduledTask -TaskPath '\Microsoft\Windows\Device Information\' -ErrorAction SilentlyContinue | Where-Object State -ne 'Disabled') }
+        Test-Punto 'No existe el servicio de telemetría' { -not (Get-Service DiagTrack -ErrorAction SilentlyContinue) }
+        $quedan = @('CompatTelRunner.exe', 'DeviceCensus.exe', 'diagtrack.dll', 'appraiser.dll', 'RDXService.dll' | Where-Object { Test-Path "$env:SystemRoot\System32\$_" })
+        Add-Dato 'Archivos de telemetría' $(if ($quedan) { "quedan (normal tras sfc /scannow): $($quedan -join ', ')" } else { 'borrados' })
+        $pendiente = Get-ScheduledTask -TaskPath '\ArkanoidOS\' -TaskName 'Limpieza profunda' -ErrorAction SilentlyContinue
+        Add-Dato 'Compactación del almacén' $(if ($pendiente) { 'pendiente: empieza diez minutos después de arrancar' } else { 'terminada' })
+    }
+}
 Add-Dato 'Plan de energía' ((powercfg.exe /getactivescheme) -join ' ')
 
 Add-Linea "`r`nResultado: $(if ($fallos) { "$fallos punto(s) fallaron" } else { 'todo bien' })" $(if ($fallos) { 'Red' } else { 'Green' })

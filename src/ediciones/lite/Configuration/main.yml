@@ -8,6 +8,8 @@ actions:
 
   # Quitar
   - !task: {path: 'Tasks\apps.yml'}
+  - !task: {path: 'Tasks\app-camara.yml', option: 'remove-camera'}
+  - !task: {path: 'Tasks\app-notas.yml', option: 'remove-sticky-notes'}
   - !task: {path: 'Tasks\apps-tienda.yml'}
   - !task: {path: 'Tasks\apps-xbox.yml'}
   - !task: {path: 'Tasks\hyper-v.yml'}

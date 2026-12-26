@@ -9,7 +9,7 @@
 [CmdletBinding()]
 param(
     [ValidateSet('lite', 'plus', 'pro')][string[]]$Edicion = @('lite', 'plus', 'pro'),
-    [ValidatePattern('^\d+(\.\d+){0,2}$')][string]$Version = '15.0',
+    [ValidatePattern('^\d+(\.\d+){0,2}$')][string]$Version = '15.1',
     [ValidatePattern('^[\w-]+$')][string]$Mecenas,
     [string]$SieteZip = "$env:ProgramFiles\7-Zip\7z.exe"
 )
@@ -176,7 +176,7 @@ foreach ($e in $ediciones) {
     New-Item -ItemType Directory $raiz -Force | Out-Null
     Copy-Item "$src\comun\*" $raiz -Recurse -Force
     Copy-Item "$src\ediciones\$e\*" $raiz -Recurse -Force
-    Copy-Item "$PSScriptRoot\LICENSE-CC-BY-NC-SA" $raiz
+    Copy-Item "$PSScriptRoot\LICENSE-CC-BY-SA", "$PSScriptRoot\CREDITOS.txt" $raiz
     $marcas = @{ '{{EDICION}}' = $nombres[$e]; '{{VERSION}}' = $Version }
     if ($e -eq 'vip') { (Add-Mecenas $carpetaMecenas $raiz).GetEnumerator() | ForEach-Object { $marcas[$_.Key] = $_.Value } }
     foreach ($f in @(Get-ChildItem "$raiz\Configuration" -Recurse -Filter *.yml) + (Get-Item "$raiz\playbook.conf")) {

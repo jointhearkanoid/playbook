@@ -8,6 +8,7 @@
 | Microsoft Defender | Sí | Sí | Sí | Sí |
 | Telemetría y Cortana | Sí | Sí | Sí | Sí |
 | Apps preinstaladas | Sí | Sí | Sí | Sí |
+| Cámara y Notas rápidas | Opción (sí) | Opción (sí) | Sí | Opción (sí) |
 | OneDrive | Opción (sí) | Opción (sí) | Opción (sí) | Opción (sí) |
 | Idiomas que nadie usa | Opción (sí) | Opción (sí) | Opción (sí) | Opción (sí) |
 | Microsoft Edge | Opción (no) | Opción (no) | Opción (no) | Opción (no) |
@@ -19,7 +20,7 @@
 | Servicios de red heredados y de diagnóstico | Sí | No | Sí | No |
 | Agregar cuentas de Microsoft nuevas | Sí | No | Sí | No |
 | Vaciar el menú Inicio | Opción (sí) | Opción (sí) | Opción (sí) | Opción (sí) |
-| Limpieza profunda, hasta 23H2 (experimental) | Opción (no) | Opción (no) | Opción (no) | Opción (no) |
+| Limpieza profunda de componentes (experimental) | Opción (no) | Opción (no) | Opción (no) | Opción (no) |
 | **Windows Update** | Desactivado o avisar | Avisar o automático | Desactivado o avisar | Avisar o automático |
 | **Añade** | | | | |
 | Menú Extendido y Patch My PC | Sí | Sí | Sí | Sí |

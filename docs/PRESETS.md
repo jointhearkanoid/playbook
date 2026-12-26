@@ -11,7 +11,7 @@ Aquellas herramientas quitaban componentes de una ISO. Un Playbook trabaja sobre
 | Tareas programadas de Sophia Script | Desactivadas. `XblGameSaveTask` va con las apps de Xbox |
 | Grabación de acciones, modo Internet Explorer, Windows Media Player clásico, WordPad | Desinstalados |
 | Fax y Scan, visor y escritor XPS, Quick Assist, realidad mixta, MSMQ, servicios TCP/IP simples | Desinstalados |
-| Sticky Notes, Paint 3D, Journal, Power BI, app Escritorio remoto y apps promocionales de Win11Debloat | Desinstaladas |
+| Sticky Notes (opción marcada en Lite, Plus y VIP), Paint 3D, Journal, Power BI, app Escritorio remoto y apps promocionales de Win11Debloat | Desinstaladas |
 | Office Hub, Solitario, OneNote, Skype, Contactos, Correo, Mapas, Alarmas, Cámara, Grabadora, Tu Teléfono, Zune Video, El Tiempo, Obtener ayuda, Consejos, Comentarios | Desinstaladas |
 | Registro remoto, pagos y NFC, PC compartido, acceso asignado, infrarrojos, BranchCache, informe de errores | Servicios desactivados |
 | Asistencia remota y servidor de Escritorio remoto | Conexiones entrantes desactivadas |

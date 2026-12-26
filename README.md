@@ -1,11 +1,11 @@
 # ArkanoidOS Official Playbooks
 [![Releases](https://img.shields.io/github/v/release/jointhearkanoid/playbook.svg)](https://github.com/jointhearkanoid/playbook/releases)
-[![License](https://img.shields.io/static/v1?label=LICENSE&message=CC%20BY-NC-SA&logo=creativecommons)](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+[![License](https://img.shields.io/static/v1?label=LICENSE&message=CC%20BY-SA&logo=creativecommons)](https://creativecommons.org/licenses/by-sa/4.0/)
 [![Ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/arkanoidoscommunity)
 
 ArkanoidOS is a customized version of Windows, which aims to a very simple objective: being a fast and lightweight but, at the same time, highly customizable, attractive, version-wide, portable, feature-rich and user-oriented operating system. It aspires to provide an user-oriented and modular-like experience for all kinds of PCs, from extreme low-end PCs to the most highest end PCs. Now compatible with [AME Wizard](https://ameliorated.io).
 
-We're so grateful with [Revision Project](https://revi.cc) for licensing their Playbooks under Creative Commons CC-BY-NC-SA 4.0 License and for making such amazing Playbooks as (kind of) a replacement for ISOs. Without them, and their amazing work behind the Playbooks, our own Playbooks would have never came to life, so... be sure going to support them! [Revision Project](https://revi.cc) - [ReviOS Official & Verified Playbooks](https://github.com/meetrevision/playbook)
+We're so grateful with [Revision Project](https://revi.cc) for licensing their Playbooks under the Creative Commons CC BY-SA 4.0 License and for making such amazing Playbooks as (kind of) a replacement for ISOs. Without them, and their amazing work behind the Playbooks, our own Playbooks would have never came to life, so... be sure going to support them! [Revision Project](https://revi.cc) - [ReviOS Official & Verified Playbooks](https://github.com/meetrevision/playbook)
 
 ArkanoidOS's Playbooks are forks of [Revision Project's ReviOS Official & Verified Playbooks](https://github.com/meetrevision/playbook)
 
@@ -48,6 +48,10 @@ You need Windows and [7-Zip](https://www.7-zip.org/).
 
 `src/comun` holds everything the editions share. `src/ediciones/<edition>` holds its `playbook.conf` (options, supported builds) and its `main.yml` (which tasks run, in what order). The script checks every edition before packing it and stops on the first one with errors.
 
+## Branches and tags
+
+The `lite`, `plus` and `arkos-pro` branches hold the files of each edition's Playbook. Every version is tagged `<version>-<edition>`, and this shared source `<version>-fuente`.
+
 ## Testing
 
 Try every build in a virtual machine first. [docs/PRUEBAS.md](docs/PRUEBAS.md) has the steps, and `pruebas/Comprobar.ps1` checks the result.
@@ -63,4 +67,6 @@ See our documentation for more information:
 
 ## License
 
-The ArkanoidOS Playbooks are licensed under [Attribution-NonCommercial-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+Since version 15.1, the ArkanoidOS Playbooks are licensed under [Attribution-ShareAlike 4.0 International](https://creativecommons.org/licenses/by-sa/4.0/). Earlier versions keep the license they were published with, Attribution-NonCommercial-ShareAlike 4.0.
+
+They include modified parts of the [ReviOS Playbook](https://github.com/meetrevision/playbook) by Revision, used under CC BY-SA 4.0. ArkanoidOS isn't affiliated with or endorsed by Revision. See [CREDITOS.txt](CREDITOS.txt) for what comes from it and what changed.

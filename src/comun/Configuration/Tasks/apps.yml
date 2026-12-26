@@ -12,7 +12,6 @@ actions:
   - !appx: {name: '*Microsoft.People*', type: family, errorAction: Log}
   - !appx: {name: '*MicrosoftOfficeHub*', type: family, errorAction: Log}
   - !appx: {name: '*MicrosoftSolitaireCollection*', type: family, errorAction: Log}
-  - !appx: {name: '*Microsoft.WindowsCamera*', type: family, errorAction: Log}
   - !appx: {name: '*Microsoft.WindowsAlarms*', type: family, errorAction: Log}
   - !appx: {name: '*WindowsMaps*', type: family, errorAction: Log}
   - !appx: {name: '*WindowsPhone*', type: family, errorAction: Log}
@@ -93,7 +92,6 @@ actions:
   - !appx: {name: '*AdobeCreativeCloudExpress*', type: family, errorAction: Log}
   # Recuperadas de los presets originales de ArkanoidOS (MSPaint es Paint 3D)
   - !appx: {name: '*Microsoft.MSPaint*', type: family, errorAction: Log}
-  - !appx: {name: '*Microsoft.MicrosoftStickyNotes*', type: family, errorAction: Log}
   - !appx: {name: '*Microsoft.RemoteDesktop*', type: family, errorAction: Log}
   - !appx: {name: '*Microsoft.MicrosoftJournal*', type: family, errorAction: Log}
   - !appx: {name: '*MicrosoftPowerBIForWindows*', type: family, errorAction: Log}
