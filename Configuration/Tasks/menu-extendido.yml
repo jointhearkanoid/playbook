@@ -1,0 +1,53 @@
+---
+title: Menú extendido
+description: Program Hub y #NaciónArkanoidOS en el menú contextual del escritorio
+privilege: TrustedInstaller
+actions:
+  - !writeStatus: {status: 'Construyendo el Menú Extendido'}
+  - !registryKey: {path: 'HKCR\Directory\Background\shell\ArkanoidOS Program Hub', operation: delete}  # clave suelta de las betas
+  - !registryValue: {path: 'HKCR\Directory\Background\shell\Z002XDV', value: 'MUIVerb', type: REG_SZ, data: 'ArkanoidOS Program Hub'}
+  - !registryValue: {path: 'HKCR\Directory\Background\shell\Z002XDV', value: 'Icon', type: REG_EXPAND_SZ, data: '%SystemDrive%\ArkanoidOS Program Hub\ICONOS\ArkanoidOS Logo.ico'}
+  - !registryValue: {path: 'HKCR\Directory\Background\shell\Z002XDV', value: 'SubCommands', type: REG_SZ, data: ''}
+  - !registryValue: {path: 'HKCR\Directory\Background\shell\Z002XDV\shell\010PatchMyPC', value: 'MUIVerb', type: REG_SZ, data: 'Patch My PC'}
+  - !registryValue: {path: 'HKCR\Directory\Background\shell\Z002XDV\shell\010PatchMyPC', value: 'Icon', type: REG_EXPAND_SZ, data: '%SystemDrive%\ArkanoidOS Program Hub\PROGRAMAS\PatchMyPC.exe'}
+  - !registryValue: {path: 'HKCR\Directory\Background\shell\Z002XDV\shell\010PatchMyPC\command', value: '', type: REG_EXPAND_SZ, data: '"%SystemDrive%\ArkanoidOS Program Hub\PROGRAMAS\PatchMyPC.exe"'}
+  - !registryValue: {path: 'HKCR\Directory\Background\shell\Z002XDV\shell\800Pantalla', value: 'MUIVerb', type: REG_SZ, data: 'Resolución de pantalla'}
+  - !registryValue: {path: 'HKCR\Directory\Background\shell\Z002XDV\shell\800Pantalla', value: 'Icon', type: REG_EXPAND_SZ, data: '%SystemRoot%\System32\display.dll,-1'}
+  - !registryValue: {path: 'HKCR\Directory\Background\shell\Z002XDV\shell\800Pantalla\command', value: '', type: REG_EXPAND_SZ, data: 'explorer.exe "ms-settings:display"'}
+  - !registryValue: {path: 'HKCR\Directory\Background\shell\Z002XDV\shell\810Personalizar', value: 'MUIVerb', type: REG_SZ, data: 'Personalizar'}
+  - !registryValue: {path: 'HKCR\Directory\Background\shell\Z002XDV\shell\810Personalizar', value: 'Icon', type: REG_EXPAND_SZ, data: '%SystemRoot%\System32\themecpl.dll,-1'}
+  - !registryValue: {path: 'HKCR\Directory\Background\shell\Z002XDV\shell\810Personalizar\command', value: '', type: REG_EXPAND_SZ, data: 'explorer.exe "ms-settings:personalization"'}
+  - !registryValue: {path: 'HKCR\Directory\Background\shell\Z002XDV\shell\820Sonido', value: 'MUIVerb', type: REG_SZ, data: 'Sonido'}
+  - !registryValue: {path: 'HKCR\Directory\Background\shell\Z002XDV\shell\820Sonido', value: 'Icon', type: REG_EXPAND_SZ, data: '%SystemRoot%\System32\mmsys.cpl,-100'}
+  - !registryValue: {path: 'HKCR\Directory\Background\shell\Z002XDV\shell\820Sonido\command', value: '', type: REG_EXPAND_SZ, data: 'explorer.exe "ms-settings:sound"'}
+  - !registryValue: {path: 'HKCR\Directory\Background\shell\Z002XDV\shell\830Apps', value: 'MUIVerb', type: REG_SZ, data: 'Aplicaciones instaladas'}
+  - !registryValue: {path: 'HKCR\Directory\Background\shell\Z002XDV\shell\830Apps', value: 'Icon', type: REG_EXPAND_SZ, data: '%SystemRoot%\System32\appwiz.cpl,-1500'}
+  - !registryValue: {path: 'HKCR\Directory\Background\shell\Z002XDV\shell\830Apps\command', value: '', type: REG_EXPAND_SZ, data: 'explorer.exe "ms-settings:appsfeatures"'}
+  - !registryValue: {path: 'HKCR\Directory\Background\shell\Z004BBN', value: 'MUIVerb', type: REG_SZ, data: '#NaciónArkanoidOS (Redes Sociales)'}
+  - !registryValue: {path: 'HKCR\Directory\Background\shell\Z004BBN', value: 'Icon', type: REG_EXPAND_SZ, data: '%SystemDrive%\ArkanoidOS Program Hub\ICONOS\ArkanoidOS Logo.ico'}
+  - !registryValue: {path: 'HKCR\Directory\Background\shell\Z004BBN', value: 'SubCommands', type: REG_SZ, data: ''}
+  - !registryValue: {path: 'HKCR\Directory\Background\shell\Z004BBN\shell\Z005QDE', value: 'MUIVerb', type: REG_SZ, data: 'Página oficial de ArkanoidOS'}
+  - !registryValue: {path: 'HKCR\Directory\Background\shell\Z004BBN\shell\Z005QDE', value: 'Icon', type: REG_EXPAND_SZ, data: '%SystemDrive%\ArkanoidOS Program Hub\ICONOS\ArkanoidOS Logo.ico'}
+  - !registryValue: {path: 'HKCR\Directory\Background\shell\Z004BBN\shell\Z005QDE\command', value: '', type: REG_EXPAND_SZ, data: 'explorer.exe "https://arkanoidos.com/"'}
+  - !registryValue: {path: 'HKCR\Directory\Background\shell\Z004BBN\shell\Z006FJJ', value: 'MUIVerb', type: REG_SZ, data: 'Base de Conocimientos Oficial (Knowledge Base)'}
+  - !registryValue: {path: 'HKCR\Directory\Background\shell\Z004BBN\shell\Z006FJJ', value: 'Icon', type: REG_EXPAND_SZ, data: '%SystemDrive%\ArkanoidOS Program Hub\ICONOS\ArkanoidOS Logo.ico'}
+  - !registryValue: {path: 'HKCR\Directory\Background\shell\Z004BBN\shell\Z006FJJ\command', value: '', type: REG_EXPAND_SZ, data: 'explorer.exe "https://docs.arkanoidos.com/"'}
+  - !registryValue: {path: 'HKCR\Directory\Background\shell\Z004BBN\shell\Z007OVL', value: 'MUIVerb', type: REG_SZ, data: 'Canal de YT Oficial'}
+  - !registryValue: {path: 'HKCR\Directory\Background\shell\Z004BBN\shell\Z007OVL', value: 'Icon', type: REG_EXPAND_SZ, data: '%SystemDrive%\ArkanoidOS Program Hub\ICONOS\YouTube Logo.ico'}
+  - !registryValue: {path: 'HKCR\Directory\Background\shell\Z004BBN\shell\Z007OVL\command', value: '', type: REG_EXPAND_SZ, data: 'explorer.exe "https://www.youtube.com/@ArkanoidOSOfficial"'}
+  - !registryValue: {path: 'HKCR\Directory\Background\shell\Z004BBN\shell\Z007TLG', value: 'MUIVerb', type: REG_SZ, data: 'Comunidad en Telegram'}
+  - !registryValue: {path: 'HKCR\Directory\Background\shell\Z004BBN\shell\Z007TLG', value: 'Icon', type: REG_EXPAND_SZ, data: '%SystemDrive%\ArkanoidOS Program Hub\ICONOS\Telegram Logo.ico'}
+  - !registryValue: {path: 'HKCR\Directory\Background\shell\Z004BBN\shell\Z007TLG\command', value: '', type: REG_EXPAND_SZ, data: 'explorer.exe "https://t.me/ArkanoidOSCommunity"'}
+  - !registryValue: {path: 'HKCR\Directory\Background\shell\Z004BBN\shell\Z008SVO', value: 'MUIVerb', type: REG_SZ, data: 'Invita a un Cafecito (Donativos)'}
+  - !registryValue: {path: 'HKCR\Directory\Background\shell\Z004BBN\shell\Z008SVO', value: 'Icon', type: REG_EXPAND_SZ, data: '%SystemDrive%\ArkanoidOS Program Hub\ICONOS\Ko-fi Logo.ico'}
+  - !registryValue: {path: 'HKCR\Directory\Background\shell\Z004BBN\shell\Z008SVO\command', value: '', type: REG_EXPAND_SZ, data: 'explorer.exe "https://ko-fi.com/arkanoidoscommunity"'}
+  - !registryValue: {path: 'HKCR\Directory\Background\shell\Z004BBN\shell\Z009EVG', value: 'MUIVerb', type: REG_SZ, data: 'Conviértete en Mecenas ArkanoidOS (Página de Patreon Oficial)'}
+  - !registryValue: {path: 'HKCR\Directory\Background\shell\Z004BBN\shell\Z009EVG', value: 'Icon', type: REG_EXPAND_SZ, data: '%SystemDrive%\ArkanoidOS Program Hub\ICONOS\Patreon Logo.ico'}
+  - !registryValue: {path: 'HKCR\Directory\Background\shell\Z004BBN\shell\Z009EVG\command', value: '', type: REG_EXPAND_SZ, data: 'explorer.exe "https://patreon.com/ArkanoidOSCommunity"'}
+  - !registryValue: {path: 'HKCR\Directory\Background\shell\Z004BBN\shell\Z010URL', value: 'MUIVerb', type: REG_SZ, data: '¡Somos open-source! (Repositorio oficial de GitHub)'}
+  - !registryValue: {path: 'HKCR\Directory\Background\shell\Z004BBN\shell\Z010URL', value: 'Icon', type: REG_EXPAND_SZ, data: '%SystemDrive%\ArkanoidOS Program Hub\ICONOS\GitHub Logo.ico'}
+  - !registryValue: {path: 'HKCR\Directory\Background\shell\Z004BBN\shell\Z010URL\command', value: '', type: REG_EXPAND_SZ, data: 'explorer.exe "https://github.com/jointhearkanoid/playbook"'}
+  - !registryValue: {path: 'HKCR\DesktopBackground\Shell\KillNRTasks', value: 'MUIVerb', type: REG_SZ, data: 'Cerrar los programas que no responden'}
+  - !registryValue: {path: 'HKCR\DesktopBackground\Shell\KillNRTasks', value: 'Icon', type: REG_SZ, data: 'taskmgr.exe,-30651'}
+  - !registryValue: {path: 'HKCR\DesktopBackground\Shell\KillNRTasks', value: 'Position', type: REG_SZ, data: 'Top'}
+  - !registryValue: {path: 'HKCR\DesktopBackground\Shell\KillNRTasks\command', value: '', type: REG_SZ, data: 'cmd.exe /c taskkill.exe /f /fi "status eq not responding" & timeout /t 3'}

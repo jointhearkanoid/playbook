@@ -1,0 +1,8 @@
+---
+title: Notas rápidas
+description: 'Quita la app Notas rápidas. En Lite, Plus y VIP es una opción'
+privilege: TrustedInstaller
+actions:
+  - !appx: {name: '*Microsoft.MicrosoftStickyNotes*', type: family, errorAction: Log}
+  # Para que Windows no la reinstale
+  - !registryKey: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\Microsoft.MicrosoftStickyNotes_8wekyb3d8bbwe', operation: add}

@@ -1,0 +1,9 @@
+---
+title: Limpieza profunda desde 24H2
+description: Borra y bloquea los archivos de telemetría, demostración y encuestas, y compacta el almacén de componentes
+privilege: TrustedInstaller
+builds: ['>=26100']
+actions:
+  - !writeStatus: {status: 'Limpieza profunda de Windows'}
+  - !powerShell: {command: '& .\Scripts\LimpiezaProfunda.ps1', exeDir: true, weight: 60, errorAction: Log}
+  - !powerShell: {command: '& .\Scripts\LimpiezaProfunda.ps1 -OneDrive', exeDir: true, weight: 5, errorAction: Log, option: 'remove-onedrive'}

@@ -1,0 +1,8 @@
+---
+title: Cámara
+description: 'Quita la app Cámara. En Lite, Plus y VIP es una opción'
+privilege: TrustedInstaller
+actions:
+  - !appx: {name: '*Microsoft.WindowsCamera*', type: family, errorAction: Log}
+  # Para que Windows no la reinstale
+  - !registryKey: {path: 'HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Appx\AppxAllUserStore\Deprovisioned\Microsoft.WindowsCamera_8wekyb3d8bbwe', operation: add}

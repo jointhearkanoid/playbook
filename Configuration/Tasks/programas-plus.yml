@@ -1,0 +1,30 @@
+---
+title: Programas de Plus
+description: Rainmeter, Lively Wallpaper, PowerToys y Winaero Tweaker, con su entrada en el Program Hub
+privilege: TrustedInstaller
+actions:
+  - !writeStatus: {status: 'Instalando Rainmeter', option: 'install-rainmeter'}
+  - !download: {git: 'https://github.com/rainmeter/rainmeter', regex: '^Rainmeter-[0-9.]+\.exe$', destination: 'rainmeter-setup.exe', overwrite: true, option: 'install-rainmeter', weight: 60}
+  - !run: {exeDir: true, exe: 'rainmeter-setup.exe', args: '/S /ALLUSERS=1 /LANGUAGE=3082', runas: currentUserElevated, option: 'install-rainmeter', weight: 40}
+  - !registryValue: {path: 'HKCR\Directory\Background\shell\Z002XDV\shell\020Rainmeter', value: 'MUIVerb', type: REG_SZ, data: 'Rainmeter', option: 'install-rainmeter'}
+  - !registryValue: {path: 'HKCR\Directory\Background\shell\Z002XDV\shell\020Rainmeter', value: 'Icon', type: REG_EXPAND_SZ, data: '%ProgramFiles%\Rainmeter\Rainmeter.exe', option: 'install-rainmeter'}
+  - !registryValue: {path: 'HKCR\Directory\Background\shell\Z002XDV\shell\020Rainmeter\command', value: '', type: REG_EXPAND_SZ, data: '"%ProgramFiles%\Rainmeter\Rainmeter.exe"', option: 'install-rainmeter'}
+  - !writeStatus: {status: 'Instalando Lively Wallpaper', option: 'install-lively'}
+  - !download: {git: 'https://github.com/rocksdanister/lively', regex: '^lively_setup_x86_full_v[0-9]+\.exe$', destination: 'lively-setup.exe', overwrite: true, option: 'install-lively', weight: 60}
+  # Con permisos elevados, su .NET y Visual C++ se instalan sin avisos de UAC. No debe abrirse aquí: el escritorio está cerrado
+  - !run: {exeDir: true, exe: 'lively-setup.exe', args: '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- /CURRENTUSER /NOAUTOLAUNCH', runas: currentUserElevated, option: 'install-lively', weight: 40}
+  - !taskKill: {name: 'Lively*', option: 'install-lively', errorAction: Ignore}
+  - !registryValue: {path: 'HKCR\Directory\Background\shell\Z002XDV\shell\030Lively', value: 'MUIVerb', type: REG_SZ, data: 'Lively Wallpaper', option: 'install-lively'}
+  - !registryValue: {path: 'HKCR\Directory\Background\shell\Z002XDV\shell\030Lively', value: 'Icon', type: REG_EXPAND_SZ, data: '%LocalAppData%\Programs\Lively Wallpaper\Lively.exe', option: 'install-lively'}
+  - !registryValue: {path: 'HKCR\Directory\Background\shell\Z002XDV\shell\030Lively\command', value: '', type: REG_EXPAND_SZ, data: '"%LocalAppData%\Programs\Lively Wallpaper\Lively.exe"', option: 'install-lively'}
+  - !writeStatus: {status: 'Instalando Microsoft PowerToys', option: 'install-powertoys'}
+  - !download: {git: 'https://github.com/microsoft/PowerToys', regex: '^PowerToysSetup-[0-9.]+-x64\.exe$', destination: 'powertoys-setup.exe', overwrite: true, option: 'install-powertoys', weight: 60}
+  - !run: {exeDir: true, exe: 'powertoys-setup.exe', args: '/install /quiet /norestart', runas: currentUserElevated, option: 'install-powertoys', weight: 40}
+  - !registryValue: {path: 'HKCR\Directory\Background\shell\Z002XDV\shell\040PowerToys', value: 'MUIVerb', type: REG_SZ, data: 'Microsoft PowerToys', option: 'install-powertoys'}
+  - !registryValue: {path: 'HKCR\Directory\Background\shell\Z002XDV\shell\040PowerToys', value: 'Icon', type: REG_EXPAND_SZ, data: '%ProgramFiles%\PowerToys\PowerToys.exe', option: 'install-powertoys'}
+  - !registryValue: {path: 'HKCR\Directory\Background\shell\Z002XDV\shell\040PowerToys\command', value: '', type: REG_EXPAND_SZ, data: '"%ProgramFiles%\PowerToys\PowerToys.exe"', option: 'install-powertoys'}
+  - !writeStatus: {status: 'Instalando Winaero Tweaker', option: 'install-winaero'}
+  - !software: {name: 'winaero-tweaker', source: chocolatey, option: 'install-winaero', weight: 40}
+  - !registryValue: {path: 'HKCR\Directory\Background\shell\Z002XDV\shell\050Winaero', value: 'MUIVerb', type: REG_SZ, data: 'Winaero Tweaker', option: 'install-winaero'}
+  - !registryValue: {path: 'HKCR\Directory\Background\shell\Z002XDV\shell\050Winaero', value: 'Icon', type: REG_EXPAND_SZ, data: '%ProgramFiles%\Winaero Tweaker\WinaeroTweaker.exe', option: 'install-winaero'}
+  - !registryValue: {path: 'HKCR\Directory\Background\shell\Z002XDV\shell\050Winaero\command', value: '', type: REG_EXPAND_SZ, data: '"%ProgramFiles%\Winaero Tweaker\WinaeroTweaker.exe"', option: 'install-winaero'}
